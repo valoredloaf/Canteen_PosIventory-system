@@ -16,5 +16,12 @@ namespace Canteen_PosIventory_system
         {
             InitializeComponent();
         }
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            var dashboard = new frmPOSDashboard();
+            dashboard.Show();
+            this.Hide();
+        }
     }
 }

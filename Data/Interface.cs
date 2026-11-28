@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using Canteen_PosIventory_system.Models;
+
+namespace Canteen_PosIventory_system.Data
+{
+    public interface IUserRepository
+    {
+        User GetByUsername(string username);
+        List<User> GetAll();
+        void Add(User user, string roleName);
+        void SetActive(int userId, bool isActive);
+    }
+
+    public interface IProductRepository
+    {
+        Product GetByCode(string code);
+        List<Product> Search(string text);
+        List<Product> GetAll();
+        List<Product> GetLowStock();
+        List<ProductCategory> GetCategories();
+        void Add(Product product);
+        void Update(Product product);
+    }
+
+    public interface ITransactionRepository
+    {
+        int Save(Transaction transaction);
+        void Void(int transactionId, int approvedById, string reason);
+        List<Transaction> GetByDate(DateTime from, DateTime to);
+    }
+
+    public interface IStockRepository
+    {
+        void Record(StockMovement movement);
+    }
+
+    public interface ISupplierRepository
+    {
+        List<Supplier> GetAll();
+        void Add(Supplier supplier);
+        void Update(Supplier supplier);
+    }
+
+    public interface IPurchaseOrderRepository
+    {
+        int Create(PurchaseOrder purchaseOrder);
+        List<PurchaseOrder> GetPending();
+        void MarkReceived(int purchaseOrderId, int userId);
+    }
+}

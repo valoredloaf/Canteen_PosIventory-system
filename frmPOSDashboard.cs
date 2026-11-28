@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Canteen_PosIventory_system
@@ -19,7 +12,42 @@ namespace Canteen_PosIventory_system
 
         private void viewStocksToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            var inventory = new frmInventory();
+            inventory.ShowDialog();
+        }
 
+        private void iNVENTORYToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var pos = new frmPOS();
+
+            pos.FormClosed += delegate
+            {
+                Show();
+            };
+
+            Hide();
+            pos.Show();
+        }
+
+        private void viewStocksToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            var inventory = new frmInventory();
+            inventory.Show();
+            this.Hide();
+        }
+
+        private void viewSupplierToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var supplier = new frmSupplier();
+            supplier.Show();
+            this.Hide();
+        }
+
+        private void viewEmployeesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var employees = new frmEmployees();
+            employees.Show();
+            this.Hide();
         }
     }
 }
