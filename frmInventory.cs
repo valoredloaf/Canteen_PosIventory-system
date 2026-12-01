@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Canteen_PosIventory_system
 {
-    public partial class frmInventory : Form
+    public partial class FrmInventory : Form
     {
-        public frmInventory()
+        public FrmInventory()
         {
             InitializeComponent();
         }
