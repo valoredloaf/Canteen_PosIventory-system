@@ -41,7 +41,7 @@
             this.grp_createaccount = new System.Windows.Forms.GroupBox();
             this.txt_username = new System.Windows.Forms.TextBox();
             this.txt_password = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txt_confirmpass = new System.Windows.Forms.TextBox();
             this.btn_signin = new System.Windows.Forms.Button();
             this.grp_createaccount.SuspendLayout();
             this.SuspendLayout();
@@ -54,7 +54,6 @@
             this.lbl_createaccount.Size = new System.Drawing.Size(131, 16);
             this.lbl_createaccount.TabIndex = 0;
             this.lbl_createaccount.Text = "CREATE ACCOUNT";
-            this.lbl_createaccount.Click += new System.EventHandler(this.lbl_createaccount_Click);
             // 
             // lbl_fname
             // 
@@ -96,7 +95,6 @@
             this.txt_mname.Name = "txt_mname";
             this.txt_mname.Size = new System.Drawing.Size(222, 22);
             this.txt_mname.TabIndex = 5;
-            this.txt_mname.TextChanged += new System.EventHandler(this.txt_mname_TextChanged);
             // 
             // txt_lname
             // 
@@ -122,7 +120,6 @@
             this.lbl_password.Size = new System.Drawing.Size(67, 16);
             this.lbl_password.TabIndex = 8;
             this.lbl_password.Text = "Password";
-            this.lbl_password.Click += new System.EventHandler(this.txt_password_Click);
             // 
             // lbl_confirmpass
             // 
@@ -136,7 +133,7 @@
             // grp_createaccount
             // 
             this.grp_createaccount.Controls.Add(this.btn_signin);
-            this.grp_createaccount.Controls.Add(this.textBox1);
+            this.grp_createaccount.Controls.Add(this.txt_confirmpass);
             this.grp_createaccount.Controls.Add(this.txt_mname);
             this.grp_createaccount.Controls.Add(this.lbl_confirmpass);
             this.grp_createaccount.Controls.Add(this.txt_password);
@@ -165,12 +162,12 @@
             this.txt_password.Size = new System.Drawing.Size(222, 22);
             this.txt_password.TabIndex = 12;
             // 
-            // textBox1
+            // txt_confirmpass
             // 
-            this.textBox1.Location = new System.Drawing.Point(221, 263);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(222, 22);
-            this.textBox1.TabIndex = 13;
+            this.txt_confirmpass.Location = new System.Drawing.Point(221, 263);
+            this.txt_confirmpass.Name = "txt_confirmpass";
+            this.txt_confirmpass.Size = new System.Drawing.Size(222, 22);
+            this.txt_confirmpass.TabIndex = 13;
             // 
             // btn_signin
             // 
@@ -180,6 +177,7 @@
             this.btn_signin.TabIndex = 14;
             this.btn_signin.Text = "Sign-in";
             this.btn_signin.UseVisualStyleBackColor = true;
+            this.btn_signin.Click += new System.EventHandler(this.btn_signin_Click);
             // 
             // FrmCreateAccount
             // 
@@ -216,7 +214,7 @@
         private System.Windows.Forms.GroupBox grp_createaccount;
         private System.Windows.Forms.TextBox txt_username;
         private System.Windows.Forms.TextBox txt_password;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txt_confirmpass;
         private System.Windows.Forms.Button btn_signin;
     }
 }

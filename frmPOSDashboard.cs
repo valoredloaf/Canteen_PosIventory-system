@@ -12,7 +12,7 @@ namespace Canteen_PosIventory_system
 
         private void viewStocksToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var inventory = new frmInventory();
+            var inventory = new FrmInventory();
             inventory.ShowDialog();
         }
 
@@ -31,7 +31,7 @@ namespace Canteen_PosIventory_system
 
         private void viewStocksToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            var inventory = new frmInventory();
+            var inventory = new FrmInventory();
             inventory.Show();
             this.Hide();
         }

@@ -68,7 +68,16 @@ namespace Canteen_PosIventory_system.Data
                 command.Parameters.AddWithValue("@roleName", roleName);
 
                 connection.Open();
-                command.ExecuteNonQuery();
+
+                try
+                {
+                    command.ExecuteNonQuery();
+                }
+                catch (MySqlException ex) when (ex.Number == 1062)
+                {
+                    // 1062 = duplicate entry (Username is UNIQUE)
+                    throw new InvalidOperationException("That username is already taken.");
+                }
             }
         }
 
