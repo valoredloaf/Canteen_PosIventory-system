@@ -1,6 +1,6 @@
 ﻿namespace Canteen_PosIventory_system
 {
-    partial class frmInventory
+    partial class FrmInventory
     {
         /// <summary>
         /// Required designer variable.
@@ -31,7 +31,7 @@
             this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "frmInventory";
+            this.Text = "FrmInventory";
         }
 
         #endregion
