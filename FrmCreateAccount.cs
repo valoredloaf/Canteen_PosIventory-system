@@ -65,5 +65,70 @@ namespace Canteen_PosIventory_system
 
             DialogResult = DialogResult.OK;
         }
+
+        private void txt_lname_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void grp_createaccount_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbl_lname_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txt_mname_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbl_fname_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbl_mname_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbl_username_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbl_password_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbl_confirmpass_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txt_confirmpass_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txt_password_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txt_username_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txt_fname_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

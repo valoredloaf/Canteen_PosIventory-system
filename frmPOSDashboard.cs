@@ -9,11 +9,15 @@ namespace Canteen_PosIventory_system
         {
             InitializeComponent();
         }
-
+        private void ShowPage(UserControl page)
+        {
+            pnlContent.Controls.Clear();
+            page.Dock = DockStyle.Fill;
+            pnlContent.Controls.Add(page);
+        }
         private void viewStocksToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var inventory = new FrmInventory();
-            inventory.ShowDialog();
+            
         }
 
         private void iNVENTORYToolStripMenuItem_Click(object sender, EventArgs e)
@@ -31,9 +35,7 @@ namespace Canteen_PosIventory_system
 
         private void viewStocksToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            var inventory = new FrmInventory();
-            inventory.Show();
-            this.Hide();
+            ShowPage(new ucInventory());
         }
 
         private void viewSupplierToolStripMenuItem_Click(object sender, EventArgs e)
@@ -48,6 +50,11 @@ namespace Canteen_PosIventory_system
             var employees = new frmEmployees();
             employees.Show();
             this.Hide();
+        }
+
+        private void pnlContent_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
