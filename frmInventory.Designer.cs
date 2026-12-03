@@ -40,10 +40,11 @@
             // 
             // panel1
             // 
+            this.panel1.AutoSize = true;
             this.panel1.Controls.Add(this.menuStrip1);
             this.panel1.Location = new System.Drawing.Point(23, 22);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(754, 397);
+            this.panel1.Size = new System.Drawing.Size(833, 459);
             this.panel1.TabIndex = 0;
             // 
             // menuStrip1
@@ -54,7 +55,7 @@
             this.InventoryMenuStripItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(754, 28);
+            this.menuStrip1.Size = new System.Drawing.Size(833, 28);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -71,13 +72,13 @@
             // openMenuToolStripMenuItem
             // 
             this.openMenuToolStripMenuItem.Name = "openMenuToolStripMenuItem";
-            this.openMenuToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.openMenuToolStripMenuItem.Size = new System.Drawing.Size(169, 26);
             this.openMenuToolStripMenuItem.Text = "Open Menu";
             // 
             // logOutToolStripMenuItem
             // 
             this.logOutToolStripMenuItem.Name = "logOutToolStripMenuItem";
-            this.logOutToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.logOutToolStripMenuItem.Size = new System.Drawing.Size(169, 26);
             this.logOutToolStripMenuItem.Text = "Log Out";
             // 
             // mySqlCommand1
@@ -91,7 +92,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(868, 493);
             this.Controls.Add(this.panel1);
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "FrmInventory";
@@ -101,6 +102,7 @@
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
