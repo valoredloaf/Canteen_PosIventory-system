@@ -10,11 +10,21 @@ using System.Windows.Forms;
 
 namespace Canteen_PosIventory_system
 {
-    public partial class frmSupplier : Form
+    public partial class ucDashboard : UserControl
     {
-        public frmSupplier()
+        public ucDashboard()
         {
             InitializeComponent();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chart2_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

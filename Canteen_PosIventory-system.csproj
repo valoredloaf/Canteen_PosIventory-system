@@ -78,6 +78,7 @@
       <HintPath>packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
     </Reference>
     <Reference Include="System.Transactions" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -131,11 +132,11 @@
     <Compile Include="frmPOSDashboard.Designer.cs">
       <DependentUpon>frmPOSDashboard.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmSupplier.cs">
+    <Compile Include="frmAddSupplier.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmSupplier.Designer.cs">
-      <DependentUpon>frmSupplier.cs</DependentUpon>
+    <Compile Include="frmAddSupplier.Designer.cs">
+      <DependentUpon>frmAddSupplier.cs</DependentUpon>
     </Compile>
     <Compile Include="Managers\InventoryManager.cs" />
     <Compile Include="Managers\ProductManager.cs" />
@@ -158,14 +159,35 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Security\PasswordHasher.cs" />
     <Compile Include="Security\Session.cs" />
+    <Compile Include="ucDashboard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ucDashboard.Designer.cs">
+      <DependentUpon>ucDashboard.cs</DependentUpon>
+    </Compile>
     <Compile Include="ucInventory.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ucInventory.Designer.cs">
       <DependentUpon>ucInventory.cs</DependentUpon>
     </Compile>
+    <Compile Include="ucPurchaseSupply.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ucPurchaseSupply.Designer.cs">
+      <DependentUpon>ucPurchaseSupply.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ucViewSupplier.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ucViewSupplier.Designer.cs">
+      <DependentUpon>ucViewSupplier.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddSupplier.resx">
+      <DependentUpon>frmAddSupplier.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmCreateAccount.resx">
       <DependentUpon>FrmCreateAccount.cs</DependentUpon>
@@ -188,8 +210,17 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="ucDashboard.resx">
+      <DependentUpon>ucDashboard.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ucInventory.resx">
       <DependentUpon>ucInventory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucPurchaseSupply.resx">
+      <DependentUpon>ucPurchaseSupply.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucViewSupplier.resx">
+      <DependentUpon>ucViewSupplier.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
