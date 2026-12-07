@@ -16,5 +16,16 @@ namespace Canteen_PosIventory_system
         {
             InitializeComponent();
         }
+
+        private void frmEmployees_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void grp_empdetails_Enter(object sender, EventArgs e)
+        {
+
+        }
+
     }
 }
