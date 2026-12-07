@@ -40,9 +40,7 @@ namespace Canteen_PosIventory_system
 
         private void viewSupplierToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var supplier = new frmSupplier();
-            supplier.Show();
-            this.Hide();
+            ShowPage(new ucViewSupplier());
         }
 
         private void viewEmployeesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -53,6 +51,16 @@ namespace Canteen_PosIventory_system
         }
 
         private void pnlContent_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void orderSupplyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new ucPurchaseSupply());
+        }
+
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
 
         }
