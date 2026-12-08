@@ -242,6 +242,11 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmPaymentPOS.resx">
       <DependentUpon>frmPaymentPOS.cs</DependentUpon>
+    <EmbeddedResource Include="frmEmployees.resx">
+      <DependentUpon>frmEmployees.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmInventory.resx">
+      <DependentUpon>FrmInventory.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmPOS.resx">
       <DependentUpon>frmPOS.cs</DependentUpon>
