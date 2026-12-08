@@ -32,15 +32,16 @@
             this.pOSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.salesReportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewEmployeesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.transactionHistoryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.iNVENTORYToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.inventoryToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.viewStocksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.supplierToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewSupplierToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.orderSupplyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pnlContent = new System.Windows.Forms.Panel();
-            this.orderSupplyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.transactionHistoryToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewProductsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -79,12 +80,14 @@
             this.pOSToolStripMenuItem.Size = new System.Drawing.Size(140, 56);
             this.pOSToolStripMenuItem.Text = "Dashboard";
             this.pOSToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.pOSToolStripMenuItem.Click += new System.EventHandler(this.pOSToolStripMenuItem_Click);
             // 
             // salesReportToolStripMenuItem
             // 
             this.salesReportToolStripMenuItem.Name = "salesReportToolStripMenuItem";
-            this.salesReportToolStripMenuItem.Size = new System.Drawing.Size(291, 40);
+            this.salesReportToolStripMenuItem.Size = new System.Drawing.Size(338, 40);
             this.salesReportToolStripMenuItem.Text = "Sales Report";
+            this.salesReportToolStripMenuItem.Click += new System.EventHandler(this.salesReportToolStripMenuItem_Click);
             // 
             // viewEmployeesToolStripMenuItem
             // 
@@ -92,6 +95,12 @@
             this.viewEmployeesToolStripMenuItem.Size = new System.Drawing.Size(338, 40);
             this.viewEmployeesToolStripMenuItem.Text = "Order Refunds/Voids";
             this.viewEmployeesToolStripMenuItem.Click += new System.EventHandler(this.viewEmployeesToolStripMenuItem_Click);
+            // 
+            // transactionHistoryToolStripMenuItem
+            // 
+            this.transactionHistoryToolStripMenuItem.Name = "transactionHistoryToolStripMenuItem";
+            this.transactionHistoryToolStripMenuItem.Size = new System.Drawing.Size(338, 40);
+            this.transactionHistoryToolStripMenuItem.Text = "Transaction History";
             // 
             // iNVENTORYToolStripMenuItem
             // 
@@ -106,7 +115,8 @@
             // inventoryToolStripMenuItem1
             // 
             this.inventoryToolStripMenuItem1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.viewStocksToolStripMenuItem});
+            this.viewStocksToolStripMenuItem,
+            this.viewProductsToolStripMenuItem});
             this.inventoryToolStripMenuItem1.ForeColor = System.Drawing.Color.White;
             this.inventoryToolStripMenuItem1.Name = "inventoryToolStripMenuItem1";
             this.inventoryToolStripMenuItem1.Padding = new System.Windows.Forms.Padding(10);
@@ -136,9 +146,16 @@
             // viewSupplierToolStripMenuItem
             // 
             this.viewSupplierToolStripMenuItem.Name = "viewSupplierToolStripMenuItem";
-            this.viewSupplierToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
+            this.viewSupplierToolStripMenuItem.Size = new System.Drawing.Size(293, 40);
             this.viewSupplierToolStripMenuItem.Text = "View Supplier";
             this.viewSupplierToolStripMenuItem.Click += new System.EventHandler(this.viewSupplierToolStripMenuItem_Click);
+            // 
+            // orderSupplyToolStripMenuItem
+            // 
+            this.orderSupplyToolStripMenuItem.Name = "orderSupplyToolStripMenuItem";
+            this.orderSupplyToolStripMenuItem.Size = new System.Drawing.Size(293, 40);
+            this.orderSupplyToolStripMenuItem.Text = "Purchase Supply";
+            this.orderSupplyToolStripMenuItem.Click += new System.EventHandler(this.orderSupplyToolStripMenuItem_Click);
             // 
             // panel1
             // 
@@ -161,18 +178,12 @@
             this.pnlContent.TabIndex = 1;
             this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContent_Paint);
             // 
-            // orderSupplyToolStripMenuItem
+            // viewProductsToolStripMenuItem
             // 
-            this.orderSupplyToolStripMenuItem.Name = "orderSupplyToolStripMenuItem";
-            this.orderSupplyToolStripMenuItem.Size = new System.Drawing.Size(293, 40);
-            this.orderSupplyToolStripMenuItem.Text = "Purchase Supply";
-            this.orderSupplyToolStripMenuItem.Click += new System.EventHandler(this.orderSupplyToolStripMenuItem_Click);
-            // 
-            // transactionHistoryToolStripMenuItem
-            // 
-            this.transactionHistoryToolStripMenuItem.Name = "transactionHistoryToolStripMenuItem";
-            this.transactionHistoryToolStripMenuItem.Size = new System.Drawing.Size(320, 40);
-            this.transactionHistoryToolStripMenuItem.Text = "Transaction History";
+            this.viewProductsToolStripMenuItem.Name = "viewProductsToolStripMenuItem";
+            this.viewProductsToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
+            this.viewProductsToolStripMenuItem.Text = "View Products";
+            this.viewProductsToolStripMenuItem.Click += new System.EventHandler(this.viewProductsToolStripMenuItem_Click);
             // 
             // frmPOSDashboard
             // 
@@ -186,6 +197,7 @@
             this.Name = "frmPOSDashboard";
             this.Text = "Dashboard";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.frmPOSDashboard_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -208,5 +220,6 @@
         private System.Windows.Forms.Panel pnlContent;
         private System.Windows.Forms.ToolStripMenuItem orderSupplyToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem transactionHistoryToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem viewProductsToolStripMenuItem;
     }
 }

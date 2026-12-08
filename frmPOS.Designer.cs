@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel5 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.tbSearch = new System.Windows.Forms.TextBox();
             this.btnSearch = new System.Windows.Forms.Button();
@@ -40,14 +41,11 @@
             this.panel4 = new System.Windows.Forms.Panel();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnCheckout = new System.Windows.Forms.Button();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.btnViewInventory = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel4.SuspendLayout();
-            this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -63,11 +61,20 @@
             this.panel1.Size = new System.Drawing.Size(1235, 50);
             this.panel1.TabIndex = 1;
             // 
+            // panel5
+            // 
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel5.Location = new System.Drawing.Point(941, 0);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(294, 50);
+            this.panel5.TabIndex = 0;
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(11, 15);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(11, 13);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(145, 25);
             this.label1.TabIndex = 0;
@@ -177,26 +184,7 @@
             this.btnCheckout.TabIndex = 0;
             this.btnCheckout.Text = "Checkout";
             this.btnCheckout.UseVisualStyleBackColor = false;
-            // 
-            // panel5
-            // 
-            this.panel5.Controls.Add(this.btnViewInventory);
-            this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel5.Location = new System.Drawing.Point(941, 0);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(294, 50);
-            this.panel5.TabIndex = 0;
-            // 
-            // btnViewInventory
-            // 
-            this.btnViewInventory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.btnViewInventory.Dock = System.Windows.Forms.DockStyle.Left;
-            this.btnViewInventory.Location = new System.Drawing.Point(0, 0);
-            this.btnViewInventory.Name = "btnViewInventory";
-            this.btnViewInventory.Size = new System.Drawing.Size(128, 50);
-            this.btnViewInventory.TabIndex = 0;
-            this.btnViewInventory.Text = "View Inventory";
-            this.btnViewInventory.UseVisualStyleBackColor = false;
+            this.btnCheckout.Click += new System.EventHandler(this.btnCheckout_Click);
             // 
             // frmPOS
             // 
@@ -215,7 +203,6 @@
             this.panel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel4.ResumeLayout(false);
-            this.panel5.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -234,6 +221,5 @@
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnCheckout;
         private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Button btnViewInventory;
     }
 }

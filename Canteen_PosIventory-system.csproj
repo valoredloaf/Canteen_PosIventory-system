@@ -93,6 +93,30 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="frmAddCategory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddCategory.Designer.cs">
+      <DependentUpon>frmAddCategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmCategory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCategory.Designer.cs">
+      <DependentUpon>frmCategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmStockIn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmStockIn.Designer.cs">
+      <DependentUpon>frmStockIn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmAddProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddProduct.Designer.cs">
+      <DependentUpon>frmAddProduct.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmCreateAccount.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -114,11 +138,11 @@
     <Compile Include="frmEmployees.Designer.cs">
       <DependentUpon>frmEmployees.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmInventory.cs">
+    <Compile Include="frmPaymentPOS.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmInventory.Designer.cs">
-      <DependentUpon>FrmInventory.cs</DependentUpon>
+    <Compile Include="frmPaymentPOS.Designer.cs">
+      <DependentUpon>frmPaymentPOS.cs</DependentUpon>
     </Compile>
     <Compile Include="frmPOS.cs">
       <SubType>Form</SubType>
@@ -137,6 +161,12 @@
     </Compile>
     <Compile Include="frmAddSupplier.Designer.cs">
       <DependentUpon>frmAddSupplier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPOSSummary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPOSSummary.Designer.cs">
+      <DependentUpon>frmPOSSummary.cs</DependentUpon>
     </Compile>
     <Compile Include="Managers\InventoryManager.cs" />
     <Compile Include="Managers\ProductManager.cs" />
@@ -165,11 +195,17 @@
     <Compile Include="ucDashboard.Designer.cs">
       <DependentUpon>ucDashboard.cs</DependentUpon>
     </Compile>
-    <Compile Include="ucInventory.cs">
+    <Compile Include="UCProduct.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ucInventory.Designer.cs">
-      <DependentUpon>ucInventory.cs</DependentUpon>
+    <Compile Include="UCProduct.Designer.cs">
+      <DependentUpon>UCProduct.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ucStocks.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ucStocks.Designer.cs">
+      <DependentUpon>ucStocks.cs</DependentUpon>
     </Compile>
     <Compile Include="ucPurchaseSupply.cs">
       <SubType>UserControl</SubType>
@@ -186,12 +222,26 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmAddCategory.resx">
+      <DependentUpon>frmAddCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCategory.resx">
+      <DependentUpon>frmCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmStockIn.resx">
+      <DependentUpon>frmStockIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddProduct.resx">
+      <DependentUpon>frmAddProduct.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmAddSupplier.resx">
       <DependentUpon>frmAddSupplier.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmCreateAccount.resx">
       <DependentUpon>FrmCreateAccount.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmPaymentPOS.resx">
+      <DependentUpon>frmPaymentPOS.cs</DependentUpon>
     <EmbeddedResource Include="frmEmployees.resx">
       <DependentUpon>frmEmployees.cs</DependentUpon>
     </EmbeddedResource>
@@ -203,6 +253,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmPOSDashboard.resx">
       <DependentUpon>frmPOSDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPOSSummary.resx">
+      <DependentUpon>frmPOSSummary.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -216,8 +269,11 @@
     <EmbeddedResource Include="ucDashboard.resx">
       <DependentUpon>ucDashboard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ucInventory.resx">
-      <DependentUpon>ucInventory.cs</DependentUpon>
+    <EmbeddedResource Include="UCProduct.resx">
+      <DependentUpon>UCProduct.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucStocks.resx">
+      <DependentUpon>ucStocks.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ucPurchaseSupply.resx">
       <DependentUpon>ucPurchaseSupply.cs</DependentUpon>
