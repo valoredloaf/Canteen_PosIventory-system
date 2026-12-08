@@ -254,6 +254,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmPaymentPOS.resx">
       <DependentUpon>frmPaymentPOS.cs</DependentUpon>
+	</EmbeddedResource>
     <EmbeddedResource Include="frmEmployees.resx">
       <DependentUpon>frmEmployees.cs</DependentUpon>
     </EmbeddedResource>
