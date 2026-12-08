@@ -35,7 +35,7 @@ namespace Canteen_PosIventory_system
 
         private void viewStocksToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            ShowPage(new ucInventory());
+            ShowPage(new ucStocks());
         }
 
         private void viewSupplierToolStripMenuItem_Click(object sender, EventArgs e)
@@ -52,7 +52,6 @@ namespace Canteen_PosIventory_system
 
         private void pnlContent_Paint(object sender, PaintEventArgs e)
         {
-
         }
 
         private void orderSupplyToolStripMenuItem_Click(object sender, EventArgs e)
@@ -63,6 +62,26 @@ namespace Canteen_PosIventory_system
         private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
 
+        }
+
+        private void frmPOSDashboard_Load(object sender, EventArgs e)
+        {
+            ShowPage(new ucDashboard());
+        }
+
+        private void pOSToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new ucDashboard());
+        }
+
+        private void salesReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new ucStocks());
+        }
+
+        private void viewProductsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new UCProduct());
         }
     }
 }

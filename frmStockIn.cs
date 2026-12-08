@@ -10,11 +10,21 @@ using System.Windows.Forms;
 
 namespace Canteen_PosIventory_system
 {
-    public partial class FrmInventory : Form
+    public partial class frmStockIn : Form
     {
-        public FrmInventory()
+        public frmStockIn()
         {
             InitializeComponent();
+        }
+
+        private void lbl_createaccount_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void grp_createaccount_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }
