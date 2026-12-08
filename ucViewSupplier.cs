@@ -21,5 +21,11 @@ namespace Canteen_PosIventory_system
         {
 
         }
+
+        private void btnAddSupplier_Click(object sender, EventArgs e)
+        {
+            var addSupplier = new frmAddSupplier();
+            addSupplier.Show();
+        }
     }
 }

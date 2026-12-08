@@ -9,5 +9,11 @@ namespace Canteen_PosIventory_system
         {
             InitializeComponent();
         }
+
+        private void btnCheckout_Click(object sender, System.EventArgs e)
+        {
+            var paymentForm = new frmPaymentPOS();
+            paymentForm.Show();
+        }
     }
 }

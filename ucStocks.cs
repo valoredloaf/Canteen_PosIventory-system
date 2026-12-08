@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Canteen_PosIventory_system
 {
-    public partial class ucInventory : UserControl
+    public partial class ucStocks : UserControl
     {
-        public ucInventory()
+        public ucStocks()
         {
             InitializeComponent();
         }
@@ -55,6 +55,12 @@ namespace Canteen_PosIventory_system
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        private void btnAddItem_Click(object sender, EventArgs e)
+        {
+            var addItem = new frmStockIn();
+            addItem.Show();
         }
     }
 }
