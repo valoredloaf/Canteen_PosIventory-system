@@ -177,6 +177,18 @@
     <Compile Include="ucPurchaseSupply.Designer.cs">
       <DependentUpon>ucPurchaseSupply.cs</DependentUpon>
     </Compile>
+    <Compile Include="ucSalesReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ucSalesReport.Designer.cs">
+      <DependentUpon>ucSalesReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ucTransaction.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ucTransaction.Designer.cs">
+      <DependentUpon>ucTransaction.cs</DependentUpon>
+    </Compile>
     <Compile Include="ucViewSupplier.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -221,6 +233,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ucPurchaseSupply.resx">
       <DependentUpon>ucPurchaseSupply.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucSalesReport.resx">
+      <DependentUpon>ucSalesReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucTransaction.resx">
+      <DependentUpon>ucTransaction.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ucViewSupplier.resx">
       <DependentUpon>ucViewSupplier.cs</DependentUpon>
