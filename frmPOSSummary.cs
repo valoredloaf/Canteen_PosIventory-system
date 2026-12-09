@@ -16,5 +16,10 @@ namespace Canteen_PosIventory_system
         {
             InitializeComponent();
         }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
     }
 }

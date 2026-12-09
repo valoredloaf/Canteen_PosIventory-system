@@ -64,6 +64,12 @@ namespace Canteen_PosIventory_system
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             DialogResult = DialogResult.OK;
+            txt_fname.Clear();
+            txt_mname.Clear();
+            txt_lname.Clear();
+            txt_username.Clear();
+            txt_password.Clear();
+            txt_confirmpass.Clear();
         }
 
         private void txt_lname_TextChanged(object sender, EventArgs e)

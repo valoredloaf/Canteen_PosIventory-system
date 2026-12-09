@@ -31,5 +31,10 @@ namespace Canteen_PosIventory_system
         {
 
         }
+
+        private void grp_createaccount_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }
