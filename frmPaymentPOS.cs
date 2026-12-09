@@ -26,6 +26,7 @@ namespace Canteen_PosIventory_system
         {
             var receiptForm = new frmPOSSummary();
             receiptForm.Show();
+            this.Close();
         }
     }
 }

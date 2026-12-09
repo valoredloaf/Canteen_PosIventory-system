@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.grp_createaccount = new System.Windows.Forms.GroupBox();
+            this.addP = new System.Windows.Forms.GroupBox();
             this.tbCPrice = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.tbUPrice = new System.Windows.Forms.TextBox();
@@ -41,35 +41,40 @@
             this.tbItemName = new System.Windows.Forms.TextBox();
             this.lbl_fname = new System.Windows.Forms.Label();
             this.lbl_createaccount = new System.Windows.Forms.Label();
-            this.grp_createaccount.SuspendLayout();
+            this.tbThreshold = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.addP.SuspendLayout();
             this.SuspendLayout();
             // 
-            // grp_createaccount
+            // addP
             // 
-            this.grp_createaccount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.grp_createaccount.Controls.Add(this.tbCPrice);
-            this.grp_createaccount.Controls.Add(this.label3);
-            this.grp_createaccount.Controls.Add(this.tbUPrice);
-            this.grp_createaccount.Controls.Add(this.label2);
-            this.grp_createaccount.Controls.Add(this.tbPCode);
-            this.grp_createaccount.Controls.Add(this.label1);
-            this.grp_createaccount.Controls.Add(this.cbCategory);
-            this.grp_createaccount.Controls.Add(this.lbl_lname);
-            this.grp_createaccount.Controls.Add(this.btnSaveItem);
-            this.grp_createaccount.Controls.Add(this.tbItemName);
-            this.grp_createaccount.Controls.Add(this.lbl_fname);
-            this.grp_createaccount.Controls.Add(this.lbl_createaccount);
-            this.grp_createaccount.Location = new System.Drawing.Point(8, -1);
-            this.grp_createaccount.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.grp_createaccount.Name = "grp_createaccount";
-            this.grp_createaccount.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.grp_createaccount.Size = new System.Drawing.Size(473, 418);
-            this.grp_createaccount.TabIndex = 13;
-            this.grp_createaccount.TabStop = false;
+            this.addP.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.addP.Controls.Add(this.tbThreshold);
+            this.addP.Controls.Add(this.label4);
+            this.addP.Controls.Add(this.tbCPrice);
+            this.addP.Controls.Add(this.label3);
+            this.addP.Controls.Add(this.tbUPrice);
+            this.addP.Controls.Add(this.label2);
+            this.addP.Controls.Add(this.tbPCode);
+            this.addP.Controls.Add(this.label1);
+            this.addP.Controls.Add(this.cbCategory);
+            this.addP.Controls.Add(this.lbl_lname);
+            this.addP.Controls.Add(this.btnSaveItem);
+            this.addP.Controls.Add(this.tbItemName);
+            this.addP.Controls.Add(this.lbl_fname);
+            this.addP.Controls.Add(this.lbl_createaccount);
+            this.addP.Location = new System.Drawing.Point(8, -1);
+            this.addP.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.addP.Name = "addP";
+            this.addP.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.addP.Size = new System.Drawing.Size(473, 469);
+            this.addP.TabIndex = 13;
+            this.addP.TabStop = false;
+            this.addP.Enter += new System.EventHandler(this.grp_createaccount_Enter);
             // 
             // tbCPrice
             // 
-            this.tbCPrice.Location = new System.Drawing.Point(316, 283);
+            this.tbCPrice.Location = new System.Drawing.Point(316, 323);
             this.tbCPrice.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.tbCPrice.Name = "tbCPrice";
             this.tbCPrice.Size = new System.Drawing.Size(101, 26);
@@ -78,7 +83,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(229, 286);
+            this.label3.Location = new System.Drawing.Point(229, 326);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(85, 20);
             this.label3.TabIndex = 20;
@@ -86,7 +91,7 @@
             // 
             // tbUPrice
             // 
-            this.tbUPrice.Location = new System.Drawing.Point(111, 283);
+            this.tbUPrice.Location = new System.Drawing.Point(111, 323);
             this.tbUPrice.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.tbUPrice.Name = "tbUPrice";
             this.tbUPrice.Size = new System.Drawing.Size(93, 26);
@@ -95,7 +100,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(28, 286);
+            this.label2.Location = new System.Drawing.Point(28, 326);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(81, 20);
             this.label2.TabIndex = 18;
@@ -138,7 +143,7 @@
             // btnSaveItem
             // 
             this.btnSaveItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(128)))));
-            this.btnSaveItem.Location = new System.Drawing.Point(176, 354);
+            this.btnSaveItem.Location = new System.Drawing.Point(176, 395);
             this.btnSaveItem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnSaveItem.Name = "btnSaveItem";
             this.btnSaveItem.Size = new System.Drawing.Size(117, 46);
@@ -175,23 +180,40 @@
             this.lbl_createaccount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lbl_createaccount.Click += new System.EventHandler(this.lbl_createaccount_Click);
             // 
+            // tbThreshold
+            // 
+            this.tbThreshold.Location = new System.Drawing.Point(205, 274);
+            this.tbThreshold.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.tbThreshold.Name = "tbThreshold";
+            this.tbThreshold.Size = new System.Drawing.Size(93, 26);
+            this.tbThreshold.TabIndex = 23;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(29, 277);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(161, 20);
+            this.label4.TabIndex = 22;
+            this.label4.Text = "Low Stock Threshold:";
+            // 
             // frmAddProduct
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(489, 408);
-            this.Controls.Add(this.grp_createaccount);
+            this.ClientSize = new System.Drawing.Size(489, 449);
+            this.Controls.Add(this.addP);
             this.Name = "frmAddProduct";
-            this.Text = "frmAddProduct";
-            this.grp_createaccount.ResumeLayout(false);
-            this.grp_createaccount.PerformLayout();
+            this.Text = "Add Product";
+            this.addP.ResumeLayout(false);
+            this.addP.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.GroupBox grp_createaccount;
+        private System.Windows.Forms.GroupBox addP;
         private System.Windows.Forms.TextBox tbCPrice;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox tbUPrice;
@@ -204,5 +226,7 @@
         private System.Windows.Forms.TextBox tbItemName;
         private System.Windows.Forms.Label lbl_fname;
         private System.Windows.Forms.Label lbl_createaccount;
+        private System.Windows.Forms.TextBox tbThreshold;
+        private System.Windows.Forms.Label label4;
     }
 }

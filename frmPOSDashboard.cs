@@ -1,5 +1,5 @@
-﻿using System;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
+using Canteen_PosIventory_system.Security;
 
 namespace Canteen_PosIventory_system
 {
@@ -9,79 +9,190 @@ namespace Canteen_PosIventory_system
         {
             InitializeComponent();
         }
+
+        private bool IsCashier
+        {
+            get
+            {
+                return Session.CurrentUser != null &&
+                       Session.CurrentUser.RoleName == "Cashier";
+            }
+        }
+
+        private void ConfigureAccess()
+        {
+            if (!IsCashier)
+            {
+                return;
+            }
+
+            pOSToolStripMenuItem.Visible = false;
+            salesReportToolStripMenuItem.Visible = false;
+            viewEmployeesToolStripMenuItem.Visible = false;
+            transactionHistoryToolStripMenuItem.Visible = false;
+            viewEmployeeToolStripMenuItem.Visible = false;
+
+            supplierToolStripMenuItem.Visible = false;
+            stockInToolStripMenuItem.Visible = false;
+            stockOutToolStripMenuItem.Visible = false;
+
+            iNVENTORYToolStripMenuItem.Visible = true;
+            inventoryToolStripMenuItem1.Visible = true;
+            viewProductsToolStripMenuItem.Visible = true;
+        }
+
         private void ShowPage(UserControl page)
         {
             pnlContent.Controls.Clear();
             page.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(page);
         }
-        private void viewStocksToolStripMenuItem_Click(object sender, EventArgs e)
+
+        private void frmPOSDashboard_Load(object sender, System.EventArgs e)
         {
-            
+            ConfigureAccess();
+
+            if (IsCashier)
+            {
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    OpenPos();
+                });
+
+                return;
+            }
+
+            ShowPage(new ucDashboard());
         }
 
-        private void iNVENTORYToolStripMenuItem_Click(object sender, EventArgs e)
+        private void OpenPos()
         {
-            var pos = new frmPOS();
+            if (Session.CurrentUser == null ||
+                !Session.CurrentUser.CanProcessSales)
+            {
+                MessageBox.Show(
+                    "You do not have permission to access the POS.",
+                    "Access denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            frmPOS pos = new frmPOS();
 
             pos.FormClosed += delegate
             {
                 Show();
+                ShowPage(new UCProduct());
             };
 
             Hide();
             pos.Show();
         }
 
-        private void viewStocksToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void iNVENTORYToolStripMenuItem_Click(
+            object sender,
+            System.EventArgs e)
         {
-            ShowPage(new ucStocks());
+            OpenPos();
         }
 
-        private void viewSupplierToolStripMenuItem_Click(object sender, EventArgs e)
+        private void viewProductsToolStripMenuItem_Click(
+            object sender,
+            System.EventArgs e)
+        {
+            ShowPage(new UCProduct());
+        }
+
+        private void viewStocksToolStripMenuItem_Click_1(object sender, System.EventArgs e)
+        {
+            ShowPage(new UCProduct());
+        }
+
+        private void pOSToolStripMenuItem_Click(object sender, System.EventArgs e)
+        {
+            ShowPage(new ucDashboard());
+        }
+
+        private void salesReportToolStripMenuItem_Click(object sender, System.EventArgs e)
+        {
+            ShowPage(new ucSalesReport());
+        }
+
+        private void transactionHistoryToolStripMenuItem_Click(object sender, System.EventArgs e)
+        {
+            ShowPage(new ucTransaction());
+        }
+
+        private void viewSupplierToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
             ShowPage(new ucViewSupplier());
         }
 
-        private void viewEmployeesToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            var employees = new frmEmployees();
-            employees.Show();
-            this.Hide();
-        }
-
-        private void pnlContent_Paint(object sender, PaintEventArgs e)
-        {
-        }
-
-        private void orderSupplyToolStripMenuItem_Click(object sender, EventArgs e)
+        private void orderSupplyToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
             ShowPage(new ucPurchaseSupply());
         }
 
-        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        private void viewEmployeesToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-
+            ShowPage(new ucRefundVoid());
         }
 
-        private void frmPOSDashboard_Load(object sender, EventArgs e)
+        private void inventoryToolStripMenuItem1_Click(object sender, System.EventArgs e)
         {
-            ShowPage(new ucDashboard());
         }
 
-        private void pOSToolStripMenuItem_Click(object sender, EventArgs e)
+        private void stockInToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            ShowPage(new ucDashboard());
+            if (!IsCashier)
+            {
+                frmStockIn stockIn = new frmStockIn();
+                stockIn.Show();
+            }
         }
 
-        private void salesReportToolStripMenuItem_Click(object sender, EventArgs e)
+        private void stockOutToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            ShowPage(new ucStocks());
+            if (!IsCashier)
+            {
+                frmStockOut stockOut = new frmStockOut();
+                stockOut.Show();
+            }
         }
 
-        private void viewProductsToolStripMenuItem_Click(object sender, EventArgs e)
+        private void viewEmployeeToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            ShowPage(new UCProduct());
+            if (Session.CurrentUser == null ||
+                !Session.CurrentUser.CanManageUsers)
+            {
+                MessageBox.Show(
+                    "Only administrators can manage employees.",
+                    "Access denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            frmEmployees employee = new frmEmployees();
+            employee.Show();
+        }
+
+        private void viewStocksToolStripMenuItem_Click(object sender, System.EventArgs e)
+        {
+        }
+
+        private void menuStrip1_ItemClicked(
+            object sender,
+            ToolStripItemClickedEventArgs e)
+        {
+        }
+
+        private void pnlContent_Paint(
+            object sender,
+            PaintEventArgs e)
+        {
         }
     }
 }

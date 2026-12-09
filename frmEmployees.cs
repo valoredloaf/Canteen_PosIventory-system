@@ -27,5 +27,10 @@ namespace Canteen_PosIventory_system
 
         }
 
+        private void btn_add_Click(object sender, EventArgs e)
+        {
+            var addEmployeeForm = new FrmCreateAccount();
+            addEmployeeForm.Show();
+        }
     }
 }

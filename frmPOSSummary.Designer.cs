@@ -226,6 +226,7 @@
             this.btnClose.TabIndex = 20;
             this.btnClose.Text = "x";
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // frmPOSSummary
             // 
