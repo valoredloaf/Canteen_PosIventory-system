@@ -30,19 +30,20 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.btnVoidRefund = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.tbSearch = new System.Windows.Forms.TextBox();
             this.btnSearch = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
+            this.button1 = new System.Windows.Forms.Button();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel4 = new System.Windows.Forms.Panel();
             this.btnClear = new System.Windows.Forms.Button();
             this.btnCheckout = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.btnVoidRefund = new System.Windows.Forms.Button();
+            this.btnReturn = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel5.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -55,6 +56,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.panel1.Controls.Add(this.btnReturn);
             this.panel1.Controls.Add(this.panel5);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.tbSearch);
@@ -73,6 +75,20 @@
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(294, 50);
             this.panel5.TabIndex = 0;
+            // 
+            // btnVoidRefund
+            // 
+            this.btnVoidRefund.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnVoidRefund.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
+            this.btnVoidRefund.Location = new System.Drawing.Point(77, 10);
+            this.btnVoidRefund.Name = "btnVoidRefund";
+            this.btnVoidRefund.Size = new System.Drawing.Size(138, 32);
+            this.btnVoidRefund.TabIndex = 0;
+            this.btnVoidRefund.Text = "Void/Refund";
+            this.btnVoidRefund.UseVisualStyleBackColor = false;
+            this.btnVoidRefund.Click += new System.EventHandler(this.btnVoidRefund_Click);
             // 
             // label1
             // 
@@ -125,6 +141,15 @@
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
             this.flowLayoutPanel2.Size = new System.Drawing.Size(941, 587);
             this.flowLayoutPanel2.TabIndex = 2;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(3, 3);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(8, 8);
+            this.button1.TabIndex = 0;
+            this.button1.Text = "button1";
+            this.button1.UseVisualStyleBackColor = true;
             // 
             // flowLayoutPanel1
             // 
@@ -193,28 +218,14 @@
             this.btnCheckout.UseVisualStyleBackColor = false;
             this.btnCheckout.Click += new System.EventHandler(this.btnCheckout_Click);
             // 
-            // button1
+            // btnReturn
             // 
-            this.button1.Location = new System.Drawing.Point(3, 3);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(8, 8);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            // 
-            // btnVoidRefund
-            // 
-            this.btnVoidRefund.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnVoidRefund.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
-            this.btnVoidRefund.Location = new System.Drawing.Point(77, 10);
-            this.btnVoidRefund.Name = "btnVoidRefund";
-            this.btnVoidRefund.Size = new System.Drawing.Size(138, 32);
-            this.btnVoidRefund.TabIndex = 0;
-            this.btnVoidRefund.Text = "Void/Refund";
-            this.btnVoidRefund.UseVisualStyleBackColor = false;
-            this.btnVoidRefund.Click += new System.EventHandler(this.btnVoidRefund_Click);
+            this.btnReturn.Location = new System.Drawing.Point(913, 10);
+            this.btnReturn.Name = "btnReturn";
+            this.btnReturn.Size = new System.Drawing.Size(80, 32);
+            this.btnReturn.TabIndex = 1;
+            this.btnReturn.Text = "Return ";
+            this.btnReturn.UseVisualStyleBackColor = true;
             // 
             // frmPOS
             // 
@@ -255,5 +266,6 @@
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Button btnVoidRefund;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnReturn;
     }
 }
