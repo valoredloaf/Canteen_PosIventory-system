@@ -662,6 +662,9 @@ namespace Canteen_PosIventory_system
                 {
                     dataGridView1.Rows.Clear();
                     UpdateTotal();
+
+                    // Stock changed, so reload the product list.
+                    LoadProducts(tbSearch.Text.Trim());
                 }
             }
         }

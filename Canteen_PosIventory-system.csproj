@@ -94,6 +94,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Data\ProductRepository.cs" />
+    <Compile Include="Data\TransactionRepository.cs" />
     <Compile Include="frmAddCategory.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -214,9 +215,7 @@
     <Compile Include="ucDashboard.Designer.cs">
       <DependentUpon>ucDashboard.cs</DependentUpon>
     </Compile>
-    <Compile Include="UCProduct.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
+    <Compile Include="UCProduct.cs" />
     <Compile Include="UCProduct.Designer.cs">
       <DependentUpon>UCProduct.cs</DependentUpon>
     </Compile>

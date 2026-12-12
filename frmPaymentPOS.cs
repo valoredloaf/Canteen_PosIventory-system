@@ -2,6 +2,8 @@
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
+using Canteen_PosIventory_system.Data;
+using Canteen_PosIventory_system.Managers;
 using Canteen_PosIventory_system.Models;
 using Canteen_PosIventory_system.UI;
 
@@ -10,6 +12,8 @@ namespace Canteen_PosIventory_system
     public partial class frmPaymentPOS : Form
     {
         private readonly Transaction _transaction;
+        private readonly TransactionManager _transactionManager =
+            new TransactionManager(new TransactionRepository());
 
         public frmPaymentPOS(Transaction transaction)
         {
@@ -184,9 +188,33 @@ namespace Canteen_PosIventory_system
                 return;
             }
 
-            _transaction.AmountPaid = amountPaid;
-            _transaction.ReceiptNo =
-                "R" + DateTime.Now.ToString("yyyyMMddHHmmssfff");
+            try
+            {
+                // Saves the sale, its items and the stock deduction in one go,
+                // and sets the receipt number and amount paid on the transaction.
+                _transactionManager.Checkout(_transaction, amountPaid);
+            }
+            catch (InvalidOperationException ex)
+            {
+                // e.g. not enough stock for an item
+                MessageBox.Show(
+                    ex.Message,
+                    "Payment",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "The sale could not be saved. Make sure MySQL is running in XAMPP.\n\n" + ex.Message,
+                    "Database error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return;
+            }
 
             using (frmPOSSummary summary =
                 new frmPOSSummary(_transaction))
