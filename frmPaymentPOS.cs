@@ -13,7 +13,8 @@ namespace Canteen_PosIventory_system
     {
         private readonly Transaction _transaction;
         private readonly TransactionManager _transactionManager =
-            new TransactionManager(new TransactionRepository());
+        new TransactionManager(new TransactionRepository());
+        private Panel _calculatorPanel;
 
         public frmPaymentPOS(Transaction transaction)
         {
@@ -22,6 +23,7 @@ namespace Canteen_PosIventory_system
             _transaction = transaction;
 
             ConfigureLayout();
+            ConfigureCalculator();
             ApplyStyle();
             LoadTransaction();
 
@@ -36,10 +38,10 @@ namespace Canteen_PosIventory_system
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
-            ClientSize = new Size(520, 520);
+            ClientSize = new Size(740, 620);
 
             dataGridView1.Location = new Point(24, 76);
-            dataGridView1.Size = new Size(472, 190);
+            dataGridView1.Size = new Size(692, 190);
             dataGridView1.ReadOnly = true;
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
@@ -50,7 +52,7 @@ namespace Canteen_PosIventory_system
             label1.Location = new Point(24, 20);
             label1.Font = new Font(
                 "Segoe UI",
-                18F,
+                16F,
                 FontStyle.Bold);
 
             label2.Location = new Point(24, 300);
@@ -65,10 +67,17 @@ namespace Canteen_PosIventory_system
             textBox2.Width = 180;
             textBox3.Width = 180;
 
-            btnCancel.Location = new Point(270, 450);
+            _calculatorPanel = new Panel
+            {
+                Location = new Point(380, 285),
+                Size = new Size(330, 235),
+                BackColor = Color.White
+            };
+
+            btnCancel.Location = new Point(480, 550);
             btnCancel.Size = new Size(105, 40);
 
-            btnProceed.Location = new Point(391, 450);
+            btnProceed.Location = new Point(600, 550);
             btnProceed.Size = new Size(105, 40);
         }
 
@@ -87,8 +96,12 @@ namespace Canteen_PosIventory_system
             textBox3.ReadOnly = true;
 
             textBox1.BackColor = UiTheme.LightMaroon;
-            textBox3.BackColor = UiTheme.LightMaroon;
             textBox2.BackColor = Color.White;
+            textBox3.BackColor = UiTheme.LightMaroon;
+
+            textBox1.ForeColor = UiTheme.Black;
+            textBox2.ForeColor = UiTheme.Black;
+            textBox3.ForeColor = UiTheme.Maroon;
 
             textBox1.BorderStyle = BorderStyle.FixedSingle;
             textBox2.BorderStyle = BorderStyle.FixedSingle;
@@ -238,6 +251,138 @@ namespace Canteen_PosIventory_system
             object sender,
             EventArgs e)
         {
+        }
+
+        private void ConfigureCalculator()
+        {
+            Label calculatorTitle = new Label
+            {
+                Dock = DockStyle.Top,
+                Height = 34,
+                Text = "Cash Calculator",
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font(
+                    "Segoe UI",
+                    11F,
+                    FontStyle.Bold),
+                ForeColor = UiTheme.Maroon
+            };
+
+            TableLayoutPanel keypad = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 4,
+                RowCount = 4,
+                Padding = new Padding(4)
+            };
+
+            for (int column = 0; column < 4; column++)
+            {
+                keypad.ColumnStyles.Add(
+                    new ColumnStyle(
+                        SizeType.Percent,
+                        25F));
+            }
+
+            for (int row = 0; row < 4; row++)
+            {
+                keypad.RowStyles.Add(
+                    new RowStyle(
+                        SizeType.Percent,
+                        25F));
+            }
+
+            string[,] keys =
+            {
+                { "7", "8", "9", "C" },
+                { "4", "5", "6", "⌫" },
+                { "1", "2", "3", "00" },
+                { "0", ".", "", "" }
+            };
+
+            for (int row = 0; row < keys.GetLength(0); row++)
+            {
+                for (int column = 0;
+                     column < keys.GetLength(1);
+                     column++)
+                {
+                    string key = keys[row, column];
+
+                    if (string.IsNullOrEmpty(key))
+                    {
+                        continue;
+                    }
+
+                    Button button = new Button
+                    {
+                        Text = key,
+                        Dock = DockStyle.Fill,
+                        Margin = new Padding(4),
+                        Tag = key
+                    };
+
+                    if (key == "C" || key == "⌫")
+                    {
+                        UiTheme.StyleDeleteButton(button);
+                    }
+                    else
+                    {
+                        UiTheme.StyleProceedButton(button);
+                    }
+
+                    button.Click += calculatorButton_Click;
+                    keypad.Controls.Add(button, column, row);
+                }
+            }
+
+            _calculatorPanel.Controls.Add(keypad);
+            _calculatorPanel.Controls.Add(calculatorTitle);
+            Controls.Add(_calculatorPanel);
+
+            textBox2.ReadOnly = true;
+            textBox2.TextAlign = HorizontalAlignment.Right;
+            textBox2.Font = new Font(
+                "Segoe UI",
+                11F,
+                FontStyle.Bold);
+        }
+
+        private void calculatorButton_Click(
+            object sender,
+            EventArgs e)
+        {
+            Button button = (Button)sender;
+            string key = Convert.ToString(button.Tag);
+
+            if (key == "C")
+            {
+                textBox2.Clear();
+                return;
+            }
+
+            if (key == "⌫")
+            {
+                if (textBox2.Text.Length > 0)
+                {
+                    textBox2.Text =
+                        textBox2.Text.Substring(
+                            0,
+                            textBox2.Text.Length - 1);
+
+                    textBox2.SelectionStart =
+                        textBox2.Text.Length;
+                }
+
+                return;
+            }
+
+            if (key == "." &&
+                textBox2.Text.Contains("."))
+            {
+                return;
+            }
+
+            textBox2.AppendText(key);
         }
     }
 }

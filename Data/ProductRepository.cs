@@ -52,7 +52,9 @@ namespace Canteen_PosIventory_system.Data
 
             using (MySqlConnection connection = GetConnection())
             using (MySqlCommand command = new MySqlCommand(
-                "SELECT CategoryId, CategoryName FROM productcategories ORDER BY CategoryName", connection))
+                "SELECT CategoryId, CategoryName " +
+                "FROM productcategories " +
+                "ORDER BY CategoryName", connection))
             using (MySqlDataReader reader = command.ExecuteReader())
             {
                 while (reader.Read())
@@ -137,6 +139,56 @@ namespace Canteen_PosIventory_system.Data
             }
 
             return list;
+        }
+
+        public void AddCategory(ProductCategory category)
+        {
+            using (MySqlConnection connection = GetConnection())
+            using (MySqlCommand command = new MySqlCommand(
+                "INSERT INTO productcategories (CategoryName) " +
+                "VALUES (@name)",
+                connection))
+            {
+                command.Parameters.AddWithValue(
+                    "@name",
+                    category.CategoryName);
+
+                command.ExecuteNonQuery();
+            }
+        }
+
+        public void UpdateCategory(ProductCategory category)
+        {
+            using (MySqlConnection connection = GetConnection())
+            using (MySqlCommand command = new MySqlCommand(
+                "UPDATE productcategories " +
+                "SET CategoryName = @name " +
+                "WHERE CategoryId = @id",
+                connection))
+            {
+                command.Parameters.AddWithValue(
+                    "@id",
+                    category.CategoryId);
+
+                command.Parameters.AddWithValue(
+                    "@name",
+                    category.CategoryName);
+
+                command.ExecuteNonQuery();
+            }
+        }
+
+        public void DeleteCategory(int categoryId)
+        {
+            using (MySqlConnection connection = GetConnection())
+            using (MySqlCommand command = new MySqlCommand(
+                "DELETE FROM productcategories " +
+                "WHERE CategoryId = @id",
+                connection))
+            {
+                command.Parameters.AddWithValue("@id", categoryId);
+                command.ExecuteNonQuery();
+            }
         }
     }
 }

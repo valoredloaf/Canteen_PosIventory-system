@@ -41,7 +41,6 @@
             this.pic_employee = new System.Windows.Forms.PictureBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.btn_delete = new System.Windows.Forms.Button();
-            this.btn_edit = new System.Windows.Forms.Button();
             this.btn_add = new System.Windows.Forms.Button();
             this.cmb_dept = new System.Windows.Forms.ComboBox();
             this.lbl_dept = new System.Windows.Forms.Label();
@@ -60,7 +59,6 @@
             this.pnl_employees.Controls.Add(this.grp_empdetails);
             this.pnl_employees.Controls.Add(this.dataGridView1);
             this.pnl_employees.Controls.Add(this.btn_delete);
-            this.pnl_employees.Controls.Add(this.btn_edit);
             this.pnl_employees.Controls.Add(this.btn_add);
             this.pnl_employees.Controls.Add(this.cmb_dept);
             this.pnl_employees.Controls.Add(this.lbl_dept);
@@ -186,19 +184,9 @@
             this.btn_delete.Text = "Delete";
             this.btn_delete.UseVisualStyleBackColor = true;
             // 
-            // btn_edit
-            // 
-            this.btn_edit.Location = new System.Drawing.Point(659, 26);
-            this.btn_edit.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.btn_edit.Name = "btn_edit";
-            this.btn_edit.Size = new System.Drawing.Size(136, 29);
-            this.btn_edit.TabIndex = 14;
-            this.btn_edit.Text = "Edit";
-            this.btn_edit.UseVisualStyleBackColor = true;
-            // 
             // btn_add
             // 
-            this.btn_add.Location = new System.Drawing.Point(516, 26);
+            this.btn_add.Location = new System.Drawing.Point(639, 27);
             this.btn_add.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btn_add.Name = "btn_add";
             this.btn_add.Size = new System.Drawing.Size(136, 29);
@@ -275,7 +263,6 @@
         private System.Windows.Forms.PictureBox pic_employee;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Button btn_delete;
-        private System.Windows.Forms.Button btn_edit;
         private System.Windows.Forms.Button btn_add;
         private System.Windows.Forms.ComboBox cmb_dept;
         private System.Windows.Forms.Label lbl_dept;

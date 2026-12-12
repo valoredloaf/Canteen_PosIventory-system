@@ -34,7 +34,10 @@ namespace Canteen_PosIventory_system.UI
             if (root is Form form)
             {
                 form.StartPosition = FormStartPosition.CenterScreen;
-                form.Font = new Font("Segoe UI", 9F);
+                form.Font = new Font(
+    "Segoe UI",
+    8.5F,
+    FontStyle.Regular);
             }
             ApplyControls(root, true);
         }
@@ -69,17 +72,32 @@ namespace Canteen_PosIventory_system.UI
             }
         }
 
-        private static void Flat(Button button, Color back, Color fore, Color? border = null)
-        {
-            button.UseVisualStyleBackColor = false;
-            button.BackColor = back;
-            button.ForeColor = fore;
-            button.FlatStyle = FlatStyle.Flat;
-            button.FlatAppearance.BorderSize = border.HasValue ? 1 : 0;
-            if (border.HasValue) button.FlatAppearance.BorderColor = border.Value;
-            button.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button.Cursor = Cursors.Hand;
-        }
+        private static void Flat(
+    Button button,
+    Color back,
+    Color fore,
+    Color? border = null)
+{
+    button.UseVisualStyleBackColor = false;
+    button.BackColor = back;
+    button.ForeColor = fore;
+    button.FlatStyle = FlatStyle.Flat;
+    button.FlatAppearance.BorderSize =
+        border.HasValue ? 1 : 0;
+
+    if (border.HasValue)
+    {
+        button.FlatAppearance.BorderColor =
+            border.Value;
+    }
+
+    button.Font = new Font(
+        "Segoe UI",
+        9F,
+        FontStyle.Bold);
+
+    button.Cursor = Cursors.Hand;
+}
 
         public static void StyleButton(Button button) => Flat(button, Maroon, White);
         public static void StyleCreateButton(Button button) => Flat(button, Green, White);
@@ -125,7 +143,7 @@ namespace Canteen_PosIventory_system.UI
             header.BackColor = Maroon;
             title.BackColor = Maroon;
             title.ForeColor = White;
-            title.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            title.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
             title.TextAlign = ContentAlignment.MiddleLeft;
             title.Padding = new Padding(16, 0, 0, 0);
         }
@@ -145,7 +163,11 @@ namespace Canteen_PosIventory_system.UI
             grid.ColumnHeadersDefaultCellStyle.BackColor = Maroon;
             grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Maroon;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = White;
-            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.Font =
+    new Font(
+        "Segoe UI",
+        9F,
+        FontStyle.Bold);
             grid.DefaultCellStyle.BackColor = White;
             grid.DefaultCellStyle.ForeColor = Black;
             grid.DefaultCellStyle.SelectionBackColor = LightMaroon;
@@ -157,6 +179,7 @@ namespace Canteen_PosIventory_system.UI
         {
             menu.BackColor = Maroon;
             menu.ForeColor = White;
+            menu.Renderer = MenuRenderer;
             foreach (ToolStripItem item in menu.Items) StyleMenuItem(item);
         }
 
@@ -164,8 +187,31 @@ namespace Canteen_PosIventory_system.UI
         {
             item.BackColor = Maroon;
             item.ForeColor = White;
-            if (item is ToolStripMenuItem menuItem)
+            if (item is ToolStripMenuItem menuItem && menuItem.HasDropDownItems)
+            {
+                menuItem.DropDown.Renderer = MenuRenderer;
+                menuItem.DropDown.BackColor = Maroon;
                 foreach (ToolStripItem child in menuItem.DropDownItems) StyleMenuItem(child);
+            }
+        }
+
+        private static readonly ToolStripRenderer MenuRenderer =
+            new ToolStripProfessionalRenderer(new MaroonColorTable());
+
+        private class MaroonColorTable : ProfessionalColorTable
+        {
+            public override Color MenuItemSelected => Color.FromArgb(92, 0, 23);
+            public override Color MenuItemSelectedGradientBegin => MenuItemSelected;
+            public override Color MenuItemSelectedGradientEnd => MenuItemSelected;
+            public override Color MenuItemPressedGradientBegin => MenuItemSelected;
+            public override Color MenuItemPressedGradientMiddle => MenuItemSelected;
+            public override Color MenuItemPressedGradientEnd => MenuItemSelected;
+            public override Color MenuItemBorder => MenuItemSelected;
+            public override Color MenuBorder => MenuItemSelected;
+            public override Color ToolStripDropDownBackground => Color.FromArgb(128, 0, 32);
+            public override Color ImageMarginGradientBegin => ToolStripDropDownBackground;
+            public override Color ImageMarginGradientMiddle => ToolStripDropDownBackground;
+            public override Color ImageMarginGradientEnd => ToolStripDropDownBackground;
         }
 
         public static IEnumerable<Control> All(Control root) =>

@@ -57,13 +57,9 @@ namespace Canteen_PosIventory_system
             viewProductsToolStripMenuItem.Visible = true;
         }
 
-        private void ShowPage(UserControl page)
+        public void ShowPage(UserControl page)
         {
-            while (pnlContent.Controls.Count > 0)
-            {
-                pnlContent.Controls[0].Dispose();
-            }
-
+            pnlContent.Controls.Clear();
             page.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(page);
         }
