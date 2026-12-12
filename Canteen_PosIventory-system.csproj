@@ -93,6 +93,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\ProductRepository.cs" />
     <Compile Include="frmAddCategory.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -255,6 +256,7 @@
     <Compile Include="ucViewSupplier.Designer.cs">
       <DependentUpon>ucViewSupplier.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\UiTheme.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
@@ -333,6 +335,7 @@
     <EmbeddedResource Include="ucViewSupplier.resx">
       <DependentUpon>ucViewSupplier.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="CONTRIBUTING.md" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

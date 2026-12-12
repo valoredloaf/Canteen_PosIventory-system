@@ -4,6 +4,7 @@ using Canteen_PosIventory_system.Data;
 using Canteen_PosIventory_system.Managers;
 using Canteen_PosIventory_system.Models;
 using Canteen_PosIventory_system.Security;
+using Canteen_PosIventory_system.UI;
 
 namespace Canteen_PosIventory_system
 {
@@ -14,12 +15,14 @@ namespace Canteen_PosIventory_system
         public Login()
         {
             InitializeComponent();
+            UiTheme.Apply(this);
 
             _userManager = new UserManager(new UserRepository());
 
             // Hide the password while typing, and let Enter trigger the login button.
             tbPassword.UseSystemPasswordChar = true;
             AcceptButton = btnLogin;
+            StartPosition = FormStartPosition.CenterScreen;
         }
 
         private void btn_createaccount_Click(object sender, EventArgs e)

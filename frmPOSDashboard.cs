@@ -1,5 +1,6 @@
 ﻿using System.Windows.Forms;
 using Canteen_PosIventory_system.Security;
+using Canteen_PosIventory_system.UI;
 
 namespace Canteen_PosIventory_system
 {
@@ -8,6 +9,10 @@ namespace Canteen_PosIventory_system
         public frmPOSDashboard()
         {
             InitializeComponent();
+            ConfigureDashboardMenu();
+            UiTheme.Apply(this);
+
+            menuStrip1.Width = 220;
         }
 
         private bool IsCashier
@@ -19,6 +24,18 @@ namespace Canteen_PosIventory_system
             }
         }
 
+        private void ConfigureDashboardMenu()
+        {
+            if (!pOSToolStripMenuItem.HasDropDownItems)
+            {
+                return;
+            }
+
+            ToolStripMenuItem overview = new ToolStripMenuItem("Overview");
+            overview.Click += delegate { ShowPage(new ucDashboard()); };
+            pOSToolStripMenuItem.DropDownItems.Insert(0, overview);
+        }
+
         private void ConfigureAccess()
         {
             if (!IsCashier)
@@ -28,7 +45,6 @@ namespace Canteen_PosIventory_system
 
             pOSToolStripMenuItem.Visible = false;
             salesReportToolStripMenuItem.Visible = false;
-            viewEmployeesToolStripMenuItem.Visible = false;
             transactionHistoryToolStripMenuItem.Visible = false;
             viewEmployeeToolStripMenuItem.Visible = false;
 
@@ -43,7 +59,11 @@ namespace Canteen_PosIventory_system
 
         private void ShowPage(UserControl page)
         {
-            pnlContent.Controls.Clear();
+            while (pnlContent.Controls.Count > 0)
+            {
+                pnlContent.Controls[0].Dispose();
+            }
+
             page.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(page);
         }
@@ -112,7 +132,10 @@ namespace Canteen_PosIventory_system
 
         private void pOSToolStripMenuItem_Click(object sender, System.EventArgs e)
         {
-            ShowPage(new ucDashboard());
+            if (sender == pOSToolStripMenuItem && !pOSToolStripMenuItem.HasDropDownItems)
+            {
+                ShowPage(new ucDashboard());
+            }
         }
 
         private void salesReportToolStripMenuItem_Click(object sender, System.EventArgs e)
