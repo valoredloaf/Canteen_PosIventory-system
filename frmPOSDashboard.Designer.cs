@@ -131,21 +131,21 @@
             // viewProductsToolStripMenuItem
             // 
             this.viewProductsToolStripMenuItem.Name = "viewProductsToolStripMenuItem";
-            this.viewProductsToolStripMenuItem.Size = new System.Drawing.Size(268, 40);
+            this.viewProductsToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
             this.viewProductsToolStripMenuItem.Text = "View Products";
             this.viewProductsToolStripMenuItem.Click += new System.EventHandler(this.viewProductsToolStripMenuItem_Click);
             // 
             // stockInToolStripMenuItem
             // 
             this.stockInToolStripMenuItem.Name = "stockInToolStripMenuItem";
-            this.stockInToolStripMenuItem.Size = new System.Drawing.Size(268, 40);
+            this.stockInToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
             this.stockInToolStripMenuItem.Text = "Stock In";
             this.stockInToolStripMenuItem.Click += new System.EventHandler(this.stockInToolStripMenuItem_Click);
             // 
             // stockOutToolStripMenuItem
             // 
             this.stockOutToolStripMenuItem.Name = "stockOutToolStripMenuItem";
-            this.stockOutToolStripMenuItem.Size = new System.Drawing.Size(268, 40);
+            this.stockOutToolStripMenuItem.Size = new System.Drawing.Size(270, 40);
             this.stockOutToolStripMenuItem.Text = "Stock Out";
             this.stockOutToolStripMenuItem.Click += new System.EventHandler(this.stockOutToolStripMenuItem_Click);
             // 
@@ -163,6 +163,7 @@
             // 
             // viewSupplierToolStripMenuItem
             // 
+            this.viewSupplierToolStripMenuItem.BackColor = System.Drawing.Color.White;
             this.viewSupplierToolStripMenuItem.Name = "viewSupplierToolStripMenuItem";
             this.viewSupplierToolStripMenuItem.Size = new System.Drawing.Size(293, 40);
             this.viewSupplierToolStripMenuItem.Text = "View Supplier";

@@ -86,9 +86,12 @@ namespace Canteen_PosIventory_system
 
             flowLayoutPanel1.Dock = DockStyle.Top;
             flowLayoutPanel1.Height = 62;
+            flowLayoutPanel1.AutoScroll = true;
             flowLayoutPanel1.WrapContents = false;
-            flowLayoutPanel1.AutoScroll = false;
-            flowLayoutPanel1.Padding = new Padding(12, 0, 12, 0);
+            flowLayoutPanel1.FlowDirection =
+                FlowDirection.LeftToRight;
+            flowLayoutPanel1.Padding =
+                new Padding(12, 0, 12, 0);
 
             flowLayoutPanel2.Dock = DockStyle.Fill;
             flowLayoutPanel2.AutoScroll = true;
@@ -287,6 +290,8 @@ namespace Canteen_PosIventory_system
 
         private void frmPOS_Load(object sender, EventArgs e)
         {
+            _selectedCategoryId = null;
+
             LoadProducts(string.Empty);
             LoadCategories();
             UpdateTotal();
@@ -305,50 +310,54 @@ namespace Canteen_PosIventory_system
                 List<ProductCategory> categories =
                     _productManager.GetCategories();
 
-                if (categories.Count == 0)
-                {
-                    foreach (Product product in _products)
-                    {
-                        bool alreadyAdded = false;
-
-                        foreach (ProductCategory category in categories)
-                        {
-                            if (category.CategoryId == product.CategoryId)
-                            {
-                                alreadyAdded = true;
-                                break;
-                            }
-                        }
-
-                        if (!alreadyAdded)
-                        {
-                            categories.Add(new ProductCategory
-                            {
-                                CategoryId = product.CategoryId,
-                                CategoryName = product.CategoryName
-                            });
-                        }
-                    }
-                }
+                HashSet<int> categoryIds =
+                    new HashSet<int>();
 
                 foreach (ProductCategory category in categories)
                 {
+                    if (category == null ||
+                        category.CategoryId <= 0 ||
+                        string.IsNullOrWhiteSpace(
+                            category.CategoryName) ||
+                        !categoryIds.Add(category.CategoryId))
+                    {
+                        continue;
+                    }
+
                     AddCategoryButton(
-                        category.CategoryName,
+                        category.CategoryName.Trim(),
                         category.CategoryId);
                 }
+
+                // Fallback: create filters from the categories
+                // attached to the loaded products.
+                foreach (Product product in _products)
+                {
+                    if (product.CategoryId <= 0 ||
+                        string.IsNullOrWhiteSpace(
+                            product.CategoryName) ||
+                        !categoryIds.Add(product.CategoryId))
+                    {
+                        continue;
+                    }
+
+                    AddCategoryButton(
+                        product.CategoryName.Trim(),
+                        product.CategoryId);
+                }
+
+                HighlightCategory();
+                flowLayoutPanel1.PerformLayout();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Categories could not be loaded from the database.\n\n" +
+                    "Categories could not be loaded.\n\n" +
                     ex.Message,
-                    "Database error",
+                    "Category error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
-
-            HighlightCategory();
         }
 
         private void AddCategoryButton(

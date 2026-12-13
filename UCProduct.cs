@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 using Canteen_PosIventory_system.Data;
 using Canteen_PosIventory_system.Managers;
@@ -12,177 +10,239 @@ using Canteen_PosIventory_system.UI;
 
 namespace Canteen_PosIventory_system
 {
-    /// <summary>One row of the inventory grid.</summary>
-    public class ProductRow
-    {
-        public int ProductId { get; set; }
-        public string Code { get; set; }
-        public string Name { get; set; }
-        public string Category { get; set; }
-
-        [DisplayName("Unit Price")]
-        public decimal UnitPrice { get; set; }
-
-        public decimal Cost { get; set; }
-        public int Stock { get; set; }
-
-        [DisplayName("Critical Level")]
-        public int CriticalLevel { get; set; }
-
-        public string Status { get; set; }
-    }
-
     public partial class UCProduct : UserControl
     {
-        private readonly ProductManager _productManager =
-            new ProductManager(new ProductRepository());
+        private readonly ProductManager _productManager;
+        private List<Product> _products;
 
         public UCProduct()
         {
             InitializeComponent();
+
+            _productManager =
+                new ProductManager(new ProductRepository());
+
+            _products = new List<Product>();
+
             ApplyUiStyle();
 
-            dataGridView1.ReadOnly = true;
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.MultiSelect = false;
-            dataGridView1.DataBindingComplete += dataGridView1_DataBindingComplete;
+            Load += UCProduct_Load;
+            btnEditProduct.Click += btnEditProduct_Click;
+            btnSearchProduct.Click += btnSearchProduct_Click;
+            tbSearchProduct.TextChanged +=
+                tbSearchProduct_TextChanged;
 
-            btnSearchProduct.Click += delegate { LoadProducts(); };
-            tbSearchProduct.KeyDown += tbSearchProduct_KeyDown;
+            if (Session.CurrentUser != null &&
+                Session.CurrentUser.RoleName == "Cashier")
+            {
+                panel5.Visible = false;
+            }
         }
 
-        private void UCProduct_Load(object sender, EventArgs e)
+        private void UCProduct_Load(
+            object sender,
+            EventArgs e)
         {
-            // Don't touch the database while the Visual Studio designer is drawing this control.
-            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
-            {
-                return;
-            }
-
             LoadProducts();
         }
 
         private void LoadProducts()
         {
-            string text = tbSearchProduct.Text.Trim();
-
             try
             {
-                List<Product> products = text.Length == 0
-                    ? _productManager.GetAll()
-                    : _productManager.Search(text);
+                string search =
+                    tbSearchProduct.Text.Trim();
 
-                dataGridView1.DataSource = products
-                    .Select(p => new ProductRow
-                    {
-                        ProductId = p.ProductId,
-                        Code = p.ProductCode,
-                        Name = p.Name,
-                        Category = p.CategoryName,
-                        UnitPrice = p.UnitPrice,
-                        Cost = p.CostPrice,
-                        Stock = p.StockQuantity,
-                        CriticalLevel = p.CriticalLevel,
-                        Status = p.StockQuantity <= 0 ? "Out of stock"
-                               : p.IsLowStock ? "Low stock"
-                               : "In stock"
-                    })
-                    .ToList();
+                _products = string.IsNullOrWhiteSpace(search)
+                    ? _productManager.GetAll()
+                    : _productManager.Search(search);
+
+                dataGridView1.DataSource = null;
+                dataGridView1.DataSource = _products;
+
+                HideUnnecessaryColumns();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not load products. Make sure MySQL is running in XAMPP.\n\n" + ex.Message,
-                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Products could not be loaded.\n\n" +
+                    ex.Message,
+                    "Products",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
-        private void tbSearchProduct_KeyDown(object sender, KeyEventArgs e)
+        private void HideUnnecessaryColumns()
         {
-            if (e.KeyCode == Keys.Enter)
+            HideColumn("ProductId");
+            HideColumn("Description");
+            HideColumn("CategoryId");
+            HideColumn("CostPrice");
+            HideColumn("ImagePath");
+            HideColumn("IsLowStock");
+
+            SetHeader("ProductCode", "Code");
+            SetHeader("CategoryName", "Category");
+            SetHeader("UnitPrice", "Price");
+            SetHeader("StockQuantity", "Stock");
+            SetHeader("CriticalLevel", "Critical Level");
+
+            dataGridView1.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
+        }
+
+        private void HideColumn(string name)
+        {
+            if (dataGridView1.Columns[name] != null)
             {
-                LoadProducts();
-                e.Handled = true;
-                e.SuppressKeyPress = true;
+                dataGridView1.Columns[name].Visible = false;
             }
         }
 
-        private void dataGridView1_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        private void SetHeader(
+            string name,
+            string header)
         {
-            // The id is only needed for editing, so keep it hidden.
-            if (dataGridView1.Columns.Contains("ProductId"))
+            if (dataGridView1.Columns[name] != null)
             {
-                dataGridView1.Columns["ProductId"].Visible = false;
+                dataGridView1.Columns[name].HeaderText =
+                    header;
+            }
+        }
+
+        private Product GetSelectedProduct()
+        {
+            if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show(
+                    "Select a product first.",
+                    "Products",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return null;
             }
 
-            foreach (string name in new[] { "UnitPrice", "Cost" })
+            return dataGridView1.CurrentRow
+                .DataBoundItem as Product;
+        }
+
+        private void btnEditProduct_Click(
+            object sender,
+            EventArgs e)
+        {
+            if (Session.CurrentUser == null ||
+                !Session.CurrentUser.CanManageInventory)
             {
-                if (dataGridView1.Columns.Contains(name))
+                MessageBox.Show(
+                    "Only administrators can edit products.",
+                    "Access denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            Product product =
+                GetSelectedProduct();
+
+            if (product == null)
+            {
+                return;
+            }
+
+            using (frmAddProduct form =
+                new frmAddProduct(product))
+            {
+                if (form.ShowDialog(this) ==
+                    DialogResult.OK)
                 {
-                    dataGridView1.Columns[name].DefaultCellStyle.Format = "N2";
+                    LoadProducts();
                 }
             }
+        }
 
-            // Highlight products that need restocking.
-            foreach (DataGridViewRow row in dataGridView1.Rows)
+        private void btnAddProduct_Click(
+            object sender,
+            EventArgs e)
+        {
+            using (frmAddProduct form =
+                new frmAddProduct())
             {
-                ProductRow item = row.DataBoundItem as ProductRow;
-
-                if (item == null || item.Status == "In stock")
+                if (form.ShowDialog(this) ==
+                    DialogResult.OK)
                 {
-                    continue;
+                    LoadProducts();
                 }
-
-                row.DefaultCellStyle.BackColor = Color.FromArgb(255, 235, 235);
-                row.DefaultCellStyle.ForeColor = Color.FromArgb(150, 0, 0);
             }
         }
 
-        private void btnAddProduct_Click(object sender, EventArgs e)
+        private void btnSearchProduct_Click(
+            object sender,
+            EventArgs e)
         {
-            using (var addProduct = new frmAddProduct())
-            {
-                addProduct.ShowDialog(this);
-            }
-
-            // Show any product that was just added.
             LoadProducts();
         }
 
-        private void btnModifyCategory_Click(object sender, EventArgs e)
+        private void tbSearchProduct_TextChanged(
+            object sender,
+            EventArgs e)
         {
-            var modifyCategory = new frmCategory();
-            modifyCategory.Show();
+            LoadProducts();
+        }
+
+        private void btnModifyCategory_Click(
+            object sender,
+            EventArgs e)
+        {
+            using (frmCategory form =
+                new frmCategory())
+            {
+                form.ShowDialog(this);
+            }
         }
 
         private void ApplyUiStyle()
         {
-            bool isCashier = Session.CurrentUser != null &&
-                             Session.CurrentUser.RoleName == "Cashier";
+            BackColor = Color.White;
 
-            var restricted = new Control[]
-                {
-                    btnSearchProduct, btnModifyCategory,
-                    btnAddProduct, btnEditProduct, btnDeleteProduct
-                }
-                .Where(c => isCashier && panel5.Contains(c))
-                .ToList();
+            panel1.BackColor = UiTheme.Maroon;
+            label1.BackColor = UiTheme.Maroon;
+            label1.ForeColor = Color.White;
+            label1.Font = new Font(
+                "Segoe UI",
+                14F,
+                FontStyle.Bold);
+            label1.Text = "Product Inventory";
+            label1.TextAlign =
+                ContentAlignment.MiddleLeft;
+            label1.Padding = new Padding(16, 0, 0, 0);
 
-            var toolbar = UiTheme.Row(
-                UiTheme.Field("Search product", tbSearchProduct, 360),
-                btnSearchProduct,
+            panel2.BackColor = Color.WhiteSmoke;
+
+            btnSearchProduct.Text = "Search";
+            UiTheme.StyleProceedButton(
+                btnSearchProduct);
+
+            UiTheme.StyleModifyButton(
                 btnModifyCategory);
 
-            var actions = UiTheme.Row(
-                FlowDirection.RightToLeft,
-                btnDeleteProduct,
-                btnEditProduct,
+            UiTheme.StyleCreateButton(
                 btnAddProduct);
 
-            UiTheme.BuildPage(this, "Product Inventory", new Control[] { toolbar }, dataGridView1, actions);
+            UiTheme.StyleModifyButton(
+                btnEditProduct);
 
-            restricted.ForEach(c => c.Visible = false);
+            UiTheme.StyleDeleteButton(
+                btnDeleteProduct);
+
+            dataGridView1.ReadOnly = true;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.RowHeadersVisible = false;
+
+            UiTheme.StyleGrid(dataGridView1);
         }
     }
 }

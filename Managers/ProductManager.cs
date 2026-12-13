@@ -29,6 +29,11 @@ namespace Canteen_PosIventory_system.Managers
             return _products.GetAll();
         }
 
+        public List<Product> GetLowStock()
+        {
+            return _products.GetLowStock();
+        }
+
         public List<ProductCategory> GetCategories()
         {
             return _products.GetCategories();
@@ -65,6 +70,64 @@ namespace Canteen_PosIventory_system.Managers
             {
                 _products.Update(product);
             }
+        }
+
+        public void AddCategory(
+            ProductCategory category,
+            User requestedBy)
+        {
+            if (!requestedBy.CanManageInventory)
+            {
+                throw new UnauthorizedAccessException(
+                    "Only an administrator can add categories.");
+            }
+
+            if (category == null ||
+                string.IsNullOrWhiteSpace(category.CategoryName))
+            {
+                throw new ArgumentException(
+                    "Category name is required.");
+            }
+
+            category.CategoryName = category.CategoryName.Trim();
+
+            _products.AddCategory(category);
+        }
+
+        public void UpdateCategory(
+            ProductCategory category,
+            User requestedBy)
+        {
+            if (!requestedBy.CanManageInventory)
+            {
+                throw new UnauthorizedAccessException(
+                    "Only an administrator can edit categories.");
+            }
+
+            if (category == null ||
+                category.CategoryId <= 0 ||
+                string.IsNullOrWhiteSpace(category.CategoryName))
+            {
+                throw new ArgumentException(
+                    "A valid category is required.");
+            }
+
+            category.CategoryName = category.CategoryName.Trim();
+
+            _products.UpdateCategory(category);
+        }
+
+        public void DeleteCategory(
+            int categoryId,
+            User requestedBy)
+        {
+            if (!requestedBy.CanManageInventory)
+            {
+                throw new UnauthorizedAccessException(
+                    "Only an administrator can delete categories.");
+            }
+
+            _products.DeleteCategory(categoryId);
         }
     }
 }
