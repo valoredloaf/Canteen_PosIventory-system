@@ -43,6 +43,7 @@ namespace Canteen_PosIventory_system.Data
         List<Supplier> GetAll();
         void Add(Supplier supplier);
         void Update(Supplier supplier);
+        void Delete(int supplierId);
     }
 
     public interface IPurchaseOrderRepository

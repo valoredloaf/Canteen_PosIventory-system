@@ -215,6 +215,10 @@ namespace Canteen_PosIventory_system
             btnVoidRefund.Text = "Void / Refund";
             btnVoidRefund.Size = new Size(140, 34);
             UiTheme.StyleHeaderButton(btnVoidRefund);
+            panel1.Controls.Add(btnVoidRefund);
+            panel5.Visible = false;
+            btnVoidRefund.BringToFront();
+            btnVoidRefund.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 
             LayoutHeader();
 

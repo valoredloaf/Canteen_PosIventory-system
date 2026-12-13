@@ -19,6 +19,16 @@ namespace Canteen_PosIventory_system.Managers
             return _suppliers.GetAll();
         }
 
+        public void Delete(int supplierId, User user)
+        {
+            if (!user.CanManageInventory)
+            {
+                throw new UnauthorizedAccessException("Only an admin can delete suppliers.");
+            }
+
+            _suppliers.Delete(supplierId);
+        }
+
         public void Save(Supplier supplier, User user)
         {
             if (!user.CanManageInventory)

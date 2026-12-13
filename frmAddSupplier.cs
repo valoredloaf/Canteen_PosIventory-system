@@ -1,20 +1,99 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using Canteen_PosIventory_system.Data;
+using Canteen_PosIventory_system.Managers;
+using Canteen_PosIventory_system.Models;
+using Canteen_PosIventory_system.Security;
+using Canteen_PosIventory_system.UI;
 
 namespace Canteen_PosIventory_system
 {
     public partial class frmAddSupplier : Form
     {
+        private readonly SupplierManager _suppliers = new SupplierManager(new SupplierRepository());
+
+        private TextBox tbPhone;
+        private Label lblPhone;
+
         public frmAddSupplier()
         {
             InitializeComponent();
+
+            // The designer was made for a person's name; a supplier has a company name + a contact.
+            lbl_fname.Text = "Supplier Name";
+            lbl_lname.Text = "Contact Person";
+
+            // The designer has no phone box; we add one in code (positioned in Shown).
+            tbPhone = new TextBox { Width = tbLname.Width };
+            lblPhone = new Label { Text = "Phone", AutoSize = true };
+            grp_createaccount.Controls.Add(lblPhone);
+            grp_createaccount.Controls.Add(tbPhone);
+
+            UiTheme.ApplyToForm(this);
+            lbl_createaccount.BackColor = UiTheme.Maroon;
+            lbl_createaccount.ForeColor = Color.White;
+
+            btnSave.Click += btnSave_Click;
+            Shown += frmAddSupplier_Shown;
+        }
+
+        private void frmAddSupplier_Shown(object sender, EventArgs e)
+        {
+            // Slot "Phone" in right under Contact Person; push Email, Address and Save down one row.
+            int step = tbEmail.Top - tbLname.Top;
+
+            lblPhone.Font = lbl_lname.Font;
+            lblPhone.ForeColor = lbl_lname.ForeColor;
+            tbPhone.Font = tbLname.Font;
+            tbPhone.Size = tbLname.Size;
+            tbPhone.Location = new Point(tbLname.Left, tbEmail.Top);
+            lblPhone.Location = new Point(lbl_lname.Left, lbl_password.Top);
+
+            foreach (Control c in new Control[] { tbEmail, lbl_password, tbAddress, lbl_confirmpass, btnSave })
+            {
+                c.Top += step;
+            }
+
+            grp_createaccount.Height += step;
+            ClientSize = new Size(ClientSize.Width, ClientSize.Height + step);
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            Supplier supplier = new Supplier
+            {
+                Name = tbFname.Text.Trim(),
+                ContactPerson = tbLname.Text.Trim(),
+                Phone = tbPhone.Text.Trim(),
+                Email = tbEmail.Text.Trim(),
+                Address = tbAddress.Text.Trim()
+            };
+
+            try
+            {
+                _suppliers.Save(supplier, Session.CurrentUser);
+
+                MessageBox.Show("Supplier saved.", "Add Supplier",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show(ex.Message, "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Add Supplier", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not save. Make sure MySQL is running.\n\n" + ex.Message,
+                    "Add Supplier", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

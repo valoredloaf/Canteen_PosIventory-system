@@ -114,10 +114,12 @@ namespace Canteen_PosIventory_system.Data
                         }
 
                         using (MySqlCommand command = new MySqlCommand(
-                            "UPDATE transactions SET Status = 'Voided', VoidedById = @by, " +
+                            "UPDATE transactions SET Status = @status, VoidedById = @by, " +
                             "VoidReason = @reason, VoidDate = @date WHERE TransactionId = @id",
                             connection, tx))
                         {
+                            command.Parameters.AddWithValue("@status",
+                                reason.StartsWith("Refund:") ? "Refunded" : "Voided");
                             command.Parameters.AddWithValue("@by", approvedById);
                             command.Parameters.AddWithValue("@reason", reason);
                             command.Parameters.AddWithValue("@date", now);

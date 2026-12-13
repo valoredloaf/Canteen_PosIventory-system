@@ -40,6 +40,7 @@ namespace Canteen_PosIventory_system
         {
             if (!IsCashier)
             {
+                BuildAdminSidebar();
                 return;
             }
 
@@ -55,6 +56,52 @@ namespace Canteen_PosIventory_system
             iNVENTORYToolStripMenuItem.Visible = true;
             inventoryToolStripMenuItem1.Visible = true;
             viewProductsToolStripMenuItem.Visible = true;
+        }
+
+        // Admin sidebar: every feature is one click away (no hidden dropdowns).
+        private void BuildAdminSidebar()
+        {
+            menuStrip1.Items.Clear();
+
+            AddSideItem("Dashboard", delegate { ShowPage(new ucDashboard()); });
+            AddSideItem("POS", delegate { OpenPos(); });
+            AddSideItem("Inventory", delegate { ShowPage(new UCProduct()); });
+            AddSideItem("Stock In", stockInToolStripMenuItem_Click);
+            AddSideItem("Stock Out", stockOutToolStripMenuItem_Click);
+            AddSideItem("Suppliers", delegate { ShowPage(new ucViewSupplier()); });
+            AddSideItem("Purchase Supply", delegate { ShowPage(new ucPurchaseSupply()); });
+            AddSideItem("Transactions", delegate { ShowPage(new ucTransaction()); });
+            AddSideItem("Sales Report", delegate { ShowPage(new ucSalesReport()); });
+            AddSideItem("Refund / Void", delegate { ShowPage(new ucRefundVoid()); });
+            AddSideItem("Employees", delegate
+            {
+                viewEmployeeToolStripMenuItem_Click(this, System.EventArgs.Empty);
+            });
+            AddSideItem("Logout", delegate { Logout(); });
+        }
+
+        private void Logout()
+        {
+            if (MessageBox.Show("Log out?", "Logout", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            Session.End();
+            Application.Restart();   // back to the login screen
+        }
+
+        private void AddSideItem(string text, System.EventHandler onClick)
+        {
+            ToolStripMenuItem item = new ToolStripMenuItem(text);
+            item.Font = supplierToolStripMenuItem.Font;
+            item.BackColor = UiTheme.Maroon;
+            item.ForeColor = System.Drawing.Color.White;
+            item.Padding = new Padding(10);
+            item.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            item.Click += onClick;
+            menuStrip1.Items.Add(item);
         }
 
         public void ShowPage(UserControl page)
@@ -99,8 +146,16 @@ namespace Canteen_PosIventory_system
 
             pos.FormClosed += delegate
             {
+                if (IsCashier)
+                {
+                    // Cashiers only use the POS: leaving it logs them out.
+                    Session.End();
+                    Application.Restart();
+                    return;
+                }
+
                 Show();
-                ShowPage(new UCProduct());
+                ShowPage(new ucDashboard());
             };
 
             Hide();
