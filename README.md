@@ -10,7 +10,7 @@ Inventory System with POS for UMVC Canteen
 
 SUBMITTED TO:
 
-XIAN RHEL CADIOGAN
+Xian Rhel Cadiogan
 
 SUBMITTED BY:
 
