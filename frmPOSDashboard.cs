@@ -44,18 +44,27 @@ namespace Canteen_PosIventory_system
                 return;
             }
 
-            pOSToolStripMenuItem.Visible = false;
-            salesReportToolStripMenuItem.Visible = false;
-            transactionHistoryToolStripMenuItem.Visible = false;
-            viewEmployeeToolStripMenuItem.Visible = false;
+            BuildCashierSidebar();
+        }
 
-            supplierToolStripMenuItem.Visible = false;
-            stockInToolStripMenuItem.Visible = false;
-            stockOutToolStripMenuItem.Visible = false;
+        private void BuildCashierSidebar()
+        {
+            menuStrip1.Items.Clear();
 
-            iNVENTORYToolStripMenuItem.Visible = true;
-            inventoryToolStripMenuItem1.Visible = true;
-            viewProductsToolStripMenuItem.Visible = true;
+            AddSideItem("POS", delegate
+            {
+                OpenPos();
+            });
+
+            AddSideItem("Inventory", delegate
+            {
+                ShowPage(new UCProduct());
+            });
+
+            AddSideItem("Logout", delegate
+            {
+                Logout();
+            });
         }
 
         // Admin sidebar: every feature is one click away (no hidden dropdowns).
@@ -148,9 +157,8 @@ namespace Canteen_PosIventory_system
             {
                 if (IsCashier)
                 {
-                    // Cashiers only use the POS: leaving it logs them out.
-                    Session.End();
-                    Application.Restart();
+                    Show();
+                    ShowPage(new UCProduct());
                     return;
                 }
 

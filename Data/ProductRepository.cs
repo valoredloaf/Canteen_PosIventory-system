@@ -190,5 +190,22 @@ namespace Canteen_PosIventory_system.Data
                 command.ExecuteNonQuery();
             }
         }
+
+        public void Delete(int productId)
+        {
+            using (MySqlConnection connection = GetConnection())
+            using (MySqlCommand command = new MySqlCommand(
+                "UPDATE products " +
+                "SET IsActive = 0 " +
+                "WHERE ProductId = @id",
+                connection))
+            {
+                command.Parameters.AddWithValue(
+                    "@id",
+                    productId);
+
+                command.ExecuteNonQuery();
+            }
+        }
     }
 }

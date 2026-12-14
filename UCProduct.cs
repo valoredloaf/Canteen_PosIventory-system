@@ -36,6 +36,9 @@ namespace Canteen_PosIventory_system
                 Session.CurrentUser.RoleName == "Cashier")
             {
                 panel5.Visible = false;
+
+                btnModifyCategory.Enabled = false;
+                btnModifyCategory.Visible = false;
             }
         }
 
@@ -124,8 +127,7 @@ namespace Canteen_PosIventory_system
                 return null;
             }
 
-            return dataGridView1.CurrentRow
-                .DataBoundItem as Product;
+            return dataGridView1.CurrentRow.DataBoundItem as Product;
         }
 
         private void btnEditProduct_Click(
@@ -196,8 +198,19 @@ namespace Canteen_PosIventory_system
             object sender,
             EventArgs e)
         {
-            using (frmCategory form =
-                new frmCategory())
+            if (Session.CurrentUser == null ||
+                !Session.CurrentUser.CanManageInventory)
+            {
+                MessageBox.Show(
+                    "Only administrators can modify categories.",
+                    "Access denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            using (frmCategory form = new frmCategory())
             {
                 form.ShowDialog(this);
             }
@@ -243,6 +256,65 @@ namespace Canteen_PosIventory_system
             dataGridView1.RowHeadersVisible = false;
 
             UiTheme.StyleGrid(dataGridView1);
+        }
+
+        private void btnDeleteProduct_Click(
+            object sender,
+            EventArgs e)
+        {
+            if (Session.CurrentUser == null ||
+                !Session.CurrentUser.CanManageInventory)
+            {
+                MessageBox.Show(
+                    "Only administrators can delete products.",
+                    "Access denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            Product product = GetSelectedProduct();
+
+            if (product == null)
+            {
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Delete '" + product.Name + "'?",
+                "Delete Product",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                _productManager.Delete(
+                    product.ProductId,
+                    Session.CurrentUser);
+
+                MessageBox.Show(
+                    "Product deleted successfully.",
+                    "Product",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                LoadProducts();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "The product could not be deleted.\n\n" +
+                    ex.Message,
+                    "Product",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }

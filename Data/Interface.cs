@@ -24,6 +24,7 @@ namespace Canteen_PosIventory_system.Data
         void AddCategory(ProductCategory category);
         void UpdateCategory(ProductCategory category);
         void DeleteCategory(int categoryId);
+        void Delete(int productId);
     }
 
     public interface ITransactionRepository
