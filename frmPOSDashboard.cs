@@ -67,7 +67,6 @@ namespace Canteen_PosIventory_system
             });
         }
 
-        // Admin sidebar: every feature is one click away (no hidden dropdowns).
         private void BuildAdminSidebar()
         {
             menuStrip1.Items.Clear();
