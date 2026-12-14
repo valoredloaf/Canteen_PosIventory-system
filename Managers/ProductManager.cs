@@ -129,5 +129,25 @@ namespace Canteen_PosIventory_system.Managers
 
             _products.DeleteCategory(categoryId);
         }
+
+        public void Delete(
+            int productId,
+            User requestedBy)
+        {
+            if (requestedBy == null ||
+                !requestedBy.CanManageInventory)
+            {
+                throw new UnauthorizedAccessException(
+                    "Only administrators can delete products.");
+            }
+
+            if (productId <= 0)
+            {
+                throw new ArgumentException(
+                    "A valid product is required.");
+            }
+
+            _products.Delete(productId);
+        }
     }
 }
