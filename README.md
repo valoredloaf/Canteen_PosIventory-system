@@ -9,6 +9,7 @@ IT 13/L
 Inventory System with POS for UMVC Canteen 
 
 SUBMITTED TO:
+
 XIAN RHEL CADIOGAN
 
 SUBMITTED BY:
