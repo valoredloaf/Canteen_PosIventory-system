@@ -29,35 +29,24 @@
         private void InitializeComponent()
         {
             this.grp_createaccount = new System.Windows.Forms.GroupBox();
+            this.cbProduct = new System.Windows.Forms.ComboBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.btnSaveItem = new System.Windows.Forms.Button();
-            this.lbl_fname = new System.Windows.Forms.Label();
             this.lbl_createaccount = new System.Windows.Forms.Label();
-            this.cbProduct = new System.Windows.Forms.ComboBox();
-            this.cbSupplier = new System.Windows.Forms.ComboBox();
-            this.tbCPrice = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.tbUPrice = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.lbl_password = new System.Windows.Forms.Label();
-            this.tbWarning = new System.Windows.Forms.TextBox();
+            this.nuQuant = new System.Windows.Forms.NumericUpDown();
             this.grp_createaccount.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nuQuant)).BeginInit();
             this.SuspendLayout();
             // 
             // grp_createaccount
             // 
             this.grp_createaccount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.grp_createaccount.Controls.Add(this.cbSupplier);
+            this.grp_createaccount.Controls.Add(this.nuQuant);
             this.grp_createaccount.Controls.Add(this.cbProduct);
-            this.grp_createaccount.Controls.Add(this.tbCPrice);
-            this.grp_createaccount.Controls.Add(this.label3);
-            this.grp_createaccount.Controls.Add(this.tbUPrice);
             this.grp_createaccount.Controls.Add(this.label2);
             this.grp_createaccount.Controls.Add(this.label1);
             this.grp_createaccount.Controls.Add(this.btnSaveItem);
-            this.grp_createaccount.Controls.Add(this.lbl_fname);
-            this.grp_createaccount.Controls.Add(this.tbWarning);
-            this.grp_createaccount.Controls.Add(this.lbl_password);
             this.grp_createaccount.Controls.Add(this.lbl_createaccount);
             this.grp_createaccount.Location = new System.Drawing.Point(-1, 1);
             this.grp_createaccount.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -67,6 +56,23 @@
             this.grp_createaccount.TabIndex = 12;
             this.grp_createaccount.TabStop = false;
             this.grp_createaccount.Enter += new System.EventHandler(this.grp_createaccount_Enter);
+            // 
+            // cbProduct
+            // 
+            this.cbProduct.FormattingEnabled = true;
+            this.cbProduct.Location = new System.Drawing.Point(147, 132);
+            this.cbProduct.Name = "cbProduct";
+            this.cbProduct.Size = new System.Drawing.Size(249, 28);
+            this.cbProduct.TabIndex = 22;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(28, 194);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(76, 20);
+            this.label2.TabIndex = 18;
+            this.label2.Text = "Quantity: ";
             // 
             // label1
             // 
@@ -88,15 +94,6 @@
             this.btnSaveItem.Text = "Save";
             this.btnSaveItem.UseVisualStyleBackColor = false;
             // 
-            // lbl_fname
-            // 
-            this.lbl_fname.AutoSize = true;
-            this.lbl_fname.Location = new System.Drawing.Point(28, 180);
-            this.lbl_fname.Name = "lbl_fname";
-            this.lbl_fname.Size = new System.Drawing.Size(67, 20);
-            this.lbl_fname.TabIndex = 1;
-            this.lbl_fname.Text = "Supplier";
-            // 
             // lbl_createaccount
             // 
             this.lbl_createaccount.BackColor = System.Drawing.Color.Maroon;
@@ -109,72 +106,12 @@
             this.lbl_createaccount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lbl_createaccount.Click += new System.EventHandler(this.lbl_createaccount_Click);
             // 
-            // cbProduct
+            // nuQuant
             // 
-            this.cbProduct.FormattingEnabled = true;
-            this.cbProduct.Location = new System.Drawing.Point(147, 132);
-            this.cbProduct.Name = "cbProduct";
-            this.cbProduct.Size = new System.Drawing.Size(249, 28);
-            this.cbProduct.TabIndex = 22;
-            // 
-            // cbSupplier
-            // 
-            this.cbSupplier.FormattingEnabled = true;
-            this.cbSupplier.Location = new System.Drawing.Point(147, 176);
-            this.cbSupplier.Name = "cbSupplier";
-            this.cbSupplier.Size = new System.Drawing.Size(249, 28);
-            this.cbSupplier.TabIndex = 23;
-            // 
-            // tbCPrice
-            // 
-            this.tbCPrice.Location = new System.Drawing.Point(317, 266);
-            this.tbCPrice.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.tbCPrice.Name = "tbCPrice";
-            this.tbCPrice.Size = new System.Drawing.Size(101, 26);
-            this.tbCPrice.TabIndex = 21;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(230, 269);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(85, 20);
-            this.label3.TabIndex = 20;
-            this.label3.Text = "Cost Price:";
-            // 
-            // tbUPrice
-            // 
-            this.tbUPrice.Location = new System.Drawing.Point(112, 266);
-            this.tbUPrice.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.tbUPrice.Name = "tbUPrice";
-            this.tbUPrice.Size = new System.Drawing.Size(93, 26);
-            this.tbUPrice.TabIndex = 19;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(29, 269);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(81, 20);
-            this.label2.TabIndex = 18;
-            this.label2.Text = "Unit Price:";
-            // 
-            // lbl_password
-            // 
-            this.lbl_password.AutoSize = true;
-            this.lbl_password.Location = new System.Drawing.Point(29, 220);
-            this.lbl_password.Name = "lbl_password";
-            this.lbl_password.Size = new System.Drawing.Size(161, 20);
-            this.lbl_password.TabIndex = 8;
-            this.lbl_password.Text = "Low Stock Threshold:";
-            // 
-            // tbWarning
-            // 
-            this.tbWarning.Location = new System.Drawing.Point(198, 216);
-            this.tbWarning.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.tbWarning.Name = "tbWarning";
-            this.tbWarning.Size = new System.Drawing.Size(146, 26);
-            this.tbWarning.TabIndex = 12;
+            this.nuQuant.Location = new System.Drawing.Point(147, 192);
+            this.nuQuant.Name = "nuQuant";
+            this.nuQuant.Size = new System.Drawing.Size(120, 26);
+            this.nuQuant.TabIndex = 23;
             // 
             // frmStockIn
             // 
@@ -186,6 +123,7 @@
             this.Text = "Stock In";
             this.grp_createaccount.ResumeLayout(false);
             this.grp_createaccount.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nuQuant)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -194,16 +132,10 @@
 
         private System.Windows.Forms.GroupBox grp_createaccount;
         private System.Windows.Forms.Button btnSaveItem;
-        private System.Windows.Forms.Label lbl_fname;
         private System.Windows.Forms.Label lbl_createaccount;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ComboBox cbSupplier;
         private System.Windows.Forms.ComboBox cbProduct;
-        private System.Windows.Forms.TextBox tbCPrice;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox tbUPrice;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox tbWarning;
-        private System.Windows.Forms.Label lbl_password;
+        private System.Windows.Forms.NumericUpDown nuQuant;
     }
 }

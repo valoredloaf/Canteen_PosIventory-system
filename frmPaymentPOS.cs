@@ -39,6 +39,16 @@ namespace Canteen_PosIventory_system
             MaximizeBox = false;
             MinimizeBox = false;
             ClientSize = new Size(740, 620);
+            BackColor = Color.White;
+
+            label1.Text = "Payment";
+            label1.Location = new Point(24, 18);
+            label1.Size = new Size(692, 38);
+            label1.TextAlign = ContentAlignment.MiddleLeft;
+            label1.Font = new Font(
+                "Segoe UI",
+                18F,
+                FontStyle.Bold);
 
             dataGridView1.Location = new Point(24, 76);
             dataGridView1.Size = new Size(692, 190);
@@ -46,32 +56,32 @@ namespace Canteen_PosIventory_system
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.RowHeadersVisible = false;
+            dataGridView1.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.MultiSelect = false;
             dataGridView1.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
 
-            label1.Location = new Point(24, 20);
-            label1.Font = new Font(
-                "Segoe UI",
-                16F,
-                FontStyle.Bold);
+            label2.Location = new Point(24, 310);
+            label3.Location = new Point(24, 365);
+            label4.Location = new Point(24, 420);
 
-            label2.Location = new Point(24, 300);
-            label3.Location = new Point(24, 345);
-            label4.Location = new Point(24, 390);
+            textBox1.Location = new Point(150, 306);
+            textBox2.Location = new Point(150, 361);
+            textBox3.Location = new Point(150, 416);
 
-            textBox1.Location = new Point(150, 296);
-            textBox2.Location = new Point(150, 341);
-            textBox3.Location = new Point(150, 386);
-
-            textBox1.Width = 180;
-            textBox2.Width = 180;
-            textBox3.Width = 180;
+            textBox1.Size = new Size(220, 32);
+            textBox2.Size = new Size(220, 32);
+            textBox3.Size = new Size(220, 32);
 
             _calculatorPanel = new Panel
             {
-                Location = new Point(380, 285),
-                Size = new Size(330, 235),
-                BackColor = Color.White
+                Name = "calculatorPanel",
+                Location = new Point(400, 295),
+                Size = new Size(316, 235),
+                BackColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle,
+                Padding = new Padding(10)
             };
 
             btnCancel.Location = new Point(480, 550);
@@ -85,7 +95,6 @@ namespace Canteen_PosIventory_system
         {
             BackColor = Color.White;
 
-            label1.Text = "Payment";
             label1.ForeColor = UiTheme.Maroon;
 
             label2.ForeColor = UiTheme.Black;
@@ -107,14 +116,38 @@ namespace Canteen_PosIventory_system
             textBox2.BorderStyle = BorderStyle.FixedSingle;
             textBox3.BorderStyle = BorderStyle.FixedSingle;
 
+            textBox1.Font = new Font(
+                "Segoe UI",
+                11F,
+                FontStyle.Bold);
+
+            textBox2.Font = new Font(
+                "Segoe UI",
+                11F,
+                FontStyle.Bold);
+
+            textBox3.Font = new Font(
+                "Segoe UI",
+                11F,
+                FontStyle.Bold);
+
             UiTheme.StyleOutlineButton(btnCancel);
             UiTheme.StyleProceedButton(btnProceed);
 
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.EnableHeadersVisualStyles = false;
+            UiTheme.StyleGrid(dataGridView1);
+
+            dataGridView1.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            dataGridView1.DefaultCellStyle.SelectionBackColor =
+                UiTheme.LightMaroon;
+
+            dataGridView1.DefaultCellStyle.SelectionForeColor =
+                UiTheme.Black;
+
             dataGridView1.ColumnHeadersDefaultCellStyle.BackColor =
                 UiTheme.Maroon;
+
             dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor =
                 Color.White;
         }
@@ -258,14 +291,15 @@ namespace Canteen_PosIventory_system
             Label calculatorTitle = new Label
             {
                 Dock = DockStyle.Top,
-                Height = 34,
+                Height = 38,
                 Text = "Cash Calculator",
                 TextAlign = ContentAlignment.MiddleCenter,
                 Font = new Font(
                     "Segoe UI",
                     11F,
                     FontStyle.Bold),
-                ForeColor = UiTheme.Maroon
+                ForeColor = UiTheme.Maroon,
+                BackColor = UiTheme.LightMaroon
             };
 
             TableLayoutPanel keypad = new TableLayoutPanel
@@ -273,7 +307,8 @@ namespace Canteen_PosIventory_system
                 Dock = DockStyle.Fill,
                 ColumnCount = 4,
                 RowCount = 4,
-                Padding = new Padding(4)
+                Padding = new Padding(4),
+                BackColor = Color.White
             };
 
             for (int column = 0; column < 4; column++)

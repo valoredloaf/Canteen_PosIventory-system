@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,8 @@ namespace Canteen_PosIventory_system
         public ucSalesReport()
         {
             InitializeComponent();
+
+            ConfigureLayout();
             UiTheme.ApplyToForm(this);
 
             dateTimePicker1.Format = DateTimePickerFormat.Short;
@@ -31,7 +34,12 @@ namespace Canteen_PosIventory_system
 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.Items.Clear();
-            comboBox1.Items.AddRange(new object[] { "Daily summary", "By product", "All transactions" });
+            comboBox1.Items.AddRange(new object[]
+            {
+                "Daily summary",
+                "By product",
+                "All transactions"
+            });
             comboBox1.SelectedIndex = 0;
 
             dataGridView1.ReadOnly = true;
@@ -48,6 +56,7 @@ namespace Canteen_PosIventory_system
         {
             if (System.ComponentModel.LicenseManager.UsageMode ==
                 System.ComponentModel.LicenseUsageMode.Designtime) return;
+            ConfigureLayout();
             Generate();
         }
 
@@ -197,6 +206,89 @@ namespace Canteen_PosIventory_system
 
         private void label8_Click(object sender, EventArgs e)
         {
+        }
+
+        private void ConfigureLayout()
+        {
+            Dock = DockStyle.Fill;
+            BackColor = Color.White;
+            Padding = new Padding(24);
+
+            label1.Text = "Sales Report";
+            label1.Location = new Point(24, 18);
+            label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            label1.ForeColor = UiTheme.Maroon;
+
+            label2.Location = new Point(24, 66);
+            label3.Location = new Point(190, 66);
+            label4.Location = new Point(356, 66);
+
+            dateTimePicker1.Location = new Point(24, 92);
+            dateTimePicker1.Size = new Size(145, 30);
+
+            dateTimePicker2.Location = new Point(190, 92);
+            dateTimePicker2.Size = new Size(145, 30);
+
+            comboBox1.Location = new Point(356, 92);
+            comboBox1.Size = new Size(165, 30);
+
+            button1.Location = new Point(545, 90);
+            button1.Size = new Size(145, 36);
+            button1.Text = "Generate";
+
+            button2.Location = new Point(700, 90);
+            button2.Size = new Size(125, 36);
+            button2.Text = "Export CSV";
+
+            panel1.Location = new Point(24, 145);
+            panel1.Size = new Size(245, 58);
+            panel1.BackColor = UiTheme.LightMaroon;
+
+            panel2.Location = new Point(285, 145);
+            panel2.Size = new Size(245, 58);
+            panel2.BackColor = UiTheme.LightMaroon;
+
+            panel3.Location = new Point(546, 145);
+            panel3.Size = new Size(245, 58);
+            panel3.BackColor = UiTheme.LightMaroon;
+
+            lblTotalGrossSales.Dock = DockStyle.Fill;
+            lblTotalTransactions.Dock = DockStyle.Fill;
+            lblTotalItemsSold.Dock = DockStyle.Fill;
+
+            lblTotalGrossSales.Padding = new Padding(12, 0, 0, 0);
+            lblTotalTransactions.Padding = new Padding(12, 0, 0, 0);
+            lblTotalItemsSold.Padding = new Padding(12, 0, 0, 0);
+
+            lblTotalGrossSales.TextAlign = ContentAlignment.MiddleLeft;
+            lblTotalTransactions.TextAlign = ContentAlignment.MiddleLeft;
+            lblTotalItemsSold.TextAlign = ContentAlignment.MiddleLeft;
+
+            lblTotalGrossSales.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblTotalTransactions.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblTotalItemsSold.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            dataGridView1.Location = new Point(24, 225);
+            dataGridView1.Size = new Size(
+                Math.Max(500, ClientSize.Width - 48),
+                Math.Max(250, ClientSize.Height - 250));
+
+            dataGridView1.Anchor =
+                AnchorStyles.Top |
+                AnchorStyles.Bottom |
+                AnchorStyles.Left |
+                AnchorStyles.Right;
+
+            dataGridView1.ReadOnly = true;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.MultiSelect = false;
+            dataGridView1.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            UiTheme.StyleProceedButton(button1);
+            UiTheme.StyleProceedButton(button2);
+            UiTheme.StyleGrid(dataGridView1);
         }
     }
 }
