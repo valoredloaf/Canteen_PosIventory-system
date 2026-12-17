@@ -80,7 +80,7 @@ namespace Canteen_PosIventory_system
             AddSideItem("Purchase Supply", delegate { ShowPage(new ucPurchaseSupply()); });
             AddSideItem("Transactions", delegate { ShowPage(new ucTransaction()); });
             AddSideItem("Sales Report", delegate { ShowPage(new ucSalesReport()); });
-            AddSideItem("Refund / Void", delegate { ShowPage(new ucRefundVoid()); });
+            AddSideItem("Refunds", delegate { ShowPage(new ucRefundVoid()); });
             AddSideItem("Employees", delegate
             {
                 viewEmployeeToolStripMenuItem_Click(this, System.EventArgs.Empty);

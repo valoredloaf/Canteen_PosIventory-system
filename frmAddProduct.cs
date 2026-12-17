@@ -13,11 +13,28 @@ namespace Canteen_PosIventory_system
     public partial class frmAddProduct : Form
     {
         private readonly ProductManager _productManager;
+        private readonly SupplierManager _supplierManager;
         private readonly Product _editingProduct;
+        private readonly int _originalCategoryId;
+        private Supplier _presetSupplier;
+        private bool _loading;
+
+        // Added in code (the designer has no supplier / barcode rows).
+        private readonly ComboBox cbSupplier = new ComboBox();
+        private readonly Label lblSupplier = new Label();
+        private readonly TextBox tbBarcode = new TextBox();
+        private readonly Label lblBarcode = new Label();
 
         public frmAddProduct()
-            : this(null)
+            : this((Product)null)
         {
+        }
+
+        // Opened from the Suppliers page: the supplier (and its category, if it has one) is preset.
+        public frmAddProduct(Supplier supplier)
+            : this((Product)null)
+        {
+            _presetSupplier = supplier;
         }
 
         public frmAddProduct(Product product)
@@ -27,12 +44,103 @@ namespace Canteen_PosIventory_system
             _productManager =
                 new ProductManager(new ProductRepository());
 
+            _supplierManager =
+                new SupplierManager(new SupplierRepository());
+
             _editingProduct = product;
+            _originalCategoryId = product == null ? 0 : product.CategoryId;
 
             ApplyStyle();
 
+            lblSupplier.Text = "Supplier:";
+            lblSupplier.AutoSize = true;
+            lblBarcode.Text = "Barcode:";
+            lblBarcode.AutoSize = true;
+            tbBarcode.MaxLength = 50;
+            tbBarcode.BorderStyle = BorderStyle.FixedSingle;
+            cbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbSupplier.FlatStyle = FlatStyle.Flat;
+
+            addP.Controls.Add(lblSupplier);
+            addP.Controls.Add(cbSupplier);
+            addP.Controls.Add(lblBarcode);
+            addP.Controls.Add(tbBarcode);
+
+            // The product ID is generated, never typed.
+            label1.Text = "Product ID:";
+            tbPCode.ReadOnly = true;
+            tbPCode.BackColor = Color.FromArgb(240, 240, 240);
+
             Load += frmAddProduct_Load;
+            Shown += frmAddProduct_Shown;
             btnSaveItem.Click += btnSaveItem_Click;
+            cbCategory.SelectedIndexChanged += cbCategory_SelectedIndexChanged;
+            cbSupplier.SelectedIndexChanged += cbSupplier_SelectedIndexChanged;
+        }
+
+        // Choosing a supplier that has a category fills in that category (you can still change it).
+        private void cbSupplier_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_loading) return;
+
+            Supplier supplier = cbSupplier.SelectedItem as Supplier;
+            if (supplier != null && supplier.CategoryId > 0)
+            {
+                cbCategory.SelectedValue = supplier.CategoryId;
+            }
+        }
+
+        // Two extra rows (Supplier, Barcode) go right under Category; everything below moves down.
+        private void frmAddProduct_Shown(object sender, EventArgs e)
+        {
+            int step = tbThreshold.Top - cbCategory.Top;
+
+            foreach (Control c in new Control[]
+                { label4, tbThreshold, label2, tbUPrice, label3, tbCPrice, btnSaveItem })
+            {
+                c.Top += step * 2;
+            }
+
+            lblSupplier.Font = lbl_lname.Font;
+            lblSupplier.ForeColor = lbl_lname.ForeColor;
+            lblBarcode.Font = lbl_lname.Font;
+            lblBarcode.ForeColor = lbl_lname.ForeColor;
+            cbSupplier.Font = cbCategory.Font;
+            tbBarcode.Font = tbItemName.Font;
+
+            lblSupplier.Location = new Point(lbl_lname.Left, cbCategory.Top + step + 3);
+            cbSupplier.Location = new Point(cbCategory.Left, cbCategory.Top + step);
+            cbSupplier.Size = cbCategory.Size;
+
+            lblBarcode.Location = new Point(lbl_lname.Left, cbCategory.Top + step * 2 + 3);
+            tbBarcode.Location = new Point(cbCategory.Left, cbCategory.Top + step * 2);
+            tbBarcode.Size = tbItemName.Size;
+
+            addP.Height += step * 2;
+            ClientSize = new Size(ClientSize.Width, ClientSize.Height + step * 2);
+            CenterToParent();
+        }
+
+        private void cbCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ProductCategory category = cbCategory.SelectedItem as ProductCategory;
+            if (category == null) return;
+
+            // Existing product in the same category keeps its ID.
+            if (_editingProduct != null && category.CategoryId == _originalCategoryId)
+            {
+                tbPCode.Text = _editingProduct.ProductCode;
+                return;
+            }
+
+            try
+            {
+                tbPCode.Text = _productManager.PreviewCode(category.CategoryId);
+            }
+            catch
+            {
+                tbPCode.Text = "(generated when saved)";
+            }
         }
 
         private void ApplyStyle()
@@ -89,6 +197,8 @@ namespace Canteen_PosIventory_system
             object sender,
             EventArgs e)
         {
+            _loading = true;
+
             try
             {
                 cbCategory.DataSource =
@@ -99,6 +209,17 @@ namespace Canteen_PosIventory_system
 
                 cbCategory.ValueMember =
                     "CategoryId";
+
+                cbSupplier.DataSource =
+                    _supplierManager.GetAllOtherLast();
+
+                cbSupplier.DisplayMember =
+                    "Name";
+
+                cbSupplier.ValueMember =
+                    "SupplierId";
+
+                cbSupplier.SelectedIndex = -1;
 
                 if (_editingProduct != null)
                 {
@@ -122,10 +243,34 @@ namespace Canteen_PosIventory_system
 
                     cbCategory.SelectedValue =
                         _editingProduct.CategoryId;
+
+                    tbBarcode.Text =
+                        _editingProduct.Barcode;
+
+                    if (_editingProduct.SupplierId > 0)
+                    {
+                        cbSupplier.SelectedValue =
+                            _editingProduct.SupplierId;
+                    }
                 }
                 else
                 {
                     cbCategory.SelectedIndex = -1;
+                    tbPCode.Text = "(choose a category)";
+
+                    if (_presetSupplier != null)
+                    {
+                        _loading = false;
+
+                        cbSupplier.SelectedValue = _presetSupplier.SupplierId;
+                        cbSupplier.Enabled = false;
+
+                        if (_presetSupplier.CategoryId > 0)
+                        {
+                            cbCategory.SelectedValue = _presetSupplier.CategoryId;
+                            cbCategory.Enabled = false;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -136,6 +281,10 @@ namespace Canteen_PosIventory_system
                     "Product",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _loading = false;
             }
         }
 
@@ -162,6 +311,15 @@ namespace Canteen_PosIventory_system
                         "Select a category.");
                 }
 
+                Supplier supplier =
+                    cbSupplier.SelectedItem as Supplier;
+
+                if (supplier == null)
+                {
+                    throw new ArgumentException(
+                        "Select a supplier. Choose \"Other\" if the product comes from an outside source.");
+                }
+
                 decimal unitPrice =
                     ParseDecimal(
                         tbUPrice.Text,
@@ -184,8 +342,14 @@ namespace Canteen_PosIventory_system
                 Product product =
                     _editingProduct ?? new Product();
 
+                // New product, or the category changed: leave the ID blank so it is generated
+                // from the category (BEV-009). Otherwise keep the existing ID.
+                bool keepCode =
+                    _editingProduct != null &&
+                    category.CategoryId == _originalCategoryId;
+
                 product.ProductCode =
-                    tbPCode.Text.Trim();
+                    keepCode ? _editingProduct.ProductCode : string.Empty;
 
                 product.Name =
                     tbItemName.Text.Trim();
@@ -205,14 +369,24 @@ namespace Canteen_PosIventory_system
                 product.CriticalLevel =
                     criticalLevel;
 
+                product.SupplierId =
+                    supplier.SupplierId;
+
+                product.SupplierName =
+                    supplier.Name;
+
+                product.Barcode =
+                    tbBarcode.Text.Trim();
+
                 _productManager.Save(
                     product,
                     Session.CurrentUser);
 
                 MessageBox.Show(
-                    _editingProduct == null
+                    (_editingProduct == null
                         ? "Product added successfully."
-                        : "Product updated successfully.",
+                        : "Product updated successfully.") +
+                    "\nProduct ID: " + product.ProductCode,
                     "Product",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);

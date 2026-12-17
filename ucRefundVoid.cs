@@ -29,6 +29,7 @@ namespace Canteen_PosIventory_system
         public ucRefundVoid()
         {
             InitializeComponent();
+            label1.Text = "Refund History";
 
             dataGridView1.ReadOnly = true;
             dataGridView1.AllowUserToAddRows = false;
@@ -72,7 +73,7 @@ namespace Canteen_PosIventory_system
             catch (Exception ex)
             {
                 MessageBox.Show("Could not load history. Make sure MySQL is running.\n\n" + ex.Message,
-                    "Refund/Void History", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Refund History", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

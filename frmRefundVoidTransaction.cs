@@ -46,10 +46,12 @@ namespace Canteen_PosIventory_system
 
             ConfigureLayout();
 
-            cbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            // Refund only. Voiding an unpaid order is done inside the POS (Void Order / Void Item).
             cbCategory.Items.Clear();
-            cbCategory.Items.AddRange(new object[] { "Void", "Refund" });
+            cbCategory.Items.Add("Refund");
             cbCategory.SelectedIndex = 0;
+            cbCategory.Visible = false;
+            label3.Visible = false;
 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.Items.Clear();
@@ -73,6 +75,9 @@ namespace Canteen_PosIventory_system
             UiTheme.ApplyToForm(this);
             UiTheme.StyleProceedButton(btnSearch);
             UiTheme.StyleDeleteButton(btnSave);
+
+            Text = "Refund";
+            btnSave.Text = "Refund";
 
             lbl_createaccount.BackColor = UiTheme.Maroon;
             lbl_createaccount.ForeColor = Color.White;
@@ -119,11 +124,11 @@ namespace Canteen_PosIventory_system
             cbCategory.Location = new Point(90, 391);
             cbCategory.Size = new Size(210, 30);
 
-            label1.Location = new Point(330, 395);
+            label1.Location = new Point(24, 395);
             label1.Text = "Reason:";
 
-            comboBox1.Location = new Point(405, 391);
-            comboBox1.Size = new Size(309, 30);
+            comboBox1.Location = new Point(100, 391);
+            comboBox1.Size = new Size(340, 30);
 
             btnSave.Location = new Point(300, 455);
             btnSave.Size = new Size(140, 42);
@@ -272,7 +277,7 @@ namespace Canteen_PosIventory_system
             {
                 MessageBox.Show(
                     "Select a receipt from the transaction list first.",
-                    "Refund/Void",
+                    "Refund",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 return;
@@ -282,7 +287,7 @@ namespace Canteen_PosIventory_system
             {
                 MessageBox.Show(
                     "This transaction is already " + _found.Status + ".",
-                    "Refund/Void",
+                    "Refund",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 return;
@@ -294,13 +299,13 @@ namespace Canteen_PosIventory_system
             {
                 MessageBox.Show(
                     "Choose a reason.",
-                    "Refund/Void",
+                    "Refund",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 return;
             }
 
-            string action = Convert.ToString(cbCategory.SelectedItem);
+            string action = "Refund";
 
             if (MessageBox.Show(
                     action + " receipt " + _found.ReceiptNo +
@@ -338,7 +343,7 @@ namespace Canteen_PosIventory_system
 
                 MessageBox.Show(
                     action + " completed. Stock was restored.",
-                    "Refund/Void",
+                    "Refund",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
@@ -357,7 +362,7 @@ namespace Canteen_PosIventory_system
             {
                 MessageBox.Show(
                     ex.Message,
-                    "Refund/Void",
+                    "Refund",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
@@ -366,7 +371,7 @@ namespace Canteen_PosIventory_system
                 MessageBox.Show(
                     "Could not save. Make sure MySQL is running.\n\n" +
                     ex.Message,
-                    "Refund/Void",
+                    "Refund",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }

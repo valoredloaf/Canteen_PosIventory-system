@@ -20,6 +20,13 @@ namespace Canteen_PosIventory_system.Models
         public int CriticalLevel { get; set; }
         public string ImagePath { get; set; }
 
+        // Who supplies this product. 0 = not linked (treated as "Other").
+        public int SupplierId { get; set; }
+        public string SupplierName { get; set; }
+
+        // Optional barcode (e.g. EAN-13 printed on the package) for the POS scanner.
+        public string Barcode { get; set; }
+
         public bool IsLowStock
         {
             get { return StockQuantity <= CriticalLevel; }

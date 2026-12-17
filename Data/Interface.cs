@@ -15,6 +15,8 @@ namespace Canteen_PosIventory_system.Data
     public interface IProductRepository
     {
         Product GetByCode(string code);
+        Product GetByScan(string code);
+        string NextProductCode(int categoryId);
         List<Product> Search(string text);
         List<Product> GetAll();
         List<Product> GetLowStock();

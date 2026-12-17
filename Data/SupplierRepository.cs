@@ -13,8 +13,11 @@ namespace Canteen_PosIventory_system.Data
 
             using (MySqlConnection connection = Database.CreateConnection())
             using (MySqlCommand command = new MySqlCommand(
-                "SELECT SupplierId, Name, ContactPerson, Phone, Email, Address " +
-                "FROM suppliers ORDER BY Name", connection))
+                "SELECT s.SupplierId, s.Name, s.ContactPerson, s.Phone, s.Email, s.Address, " +
+                "s.CategoryId, c.CategoryName " +
+                "FROM suppliers s " +
+                "LEFT JOIN productcategories c ON c.CategoryId = s.CategoryId " +
+                "ORDER BY s.Name", connection))
             {
                 connection.Open();
 
@@ -29,7 +32,11 @@ namespace Canteen_PosIventory_system.Data
                             ContactPerson = reader["ContactPerson"] as string,
                             Phone = reader["Phone"] as string,
                             Email = reader["Email"] as string,
-                            Address = reader["Address"] as string
+                            Address = reader["Address"] as string,
+                            CategoryId = reader["CategoryId"] == DBNull.Value
+                                ? 0
+                                : Convert.ToInt32(reader["CategoryId"]),
+                            CategoryName = reader["CategoryName"] as string
                         });
                     }
                 }
@@ -41,8 +48,8 @@ namespace Canteen_PosIventory_system.Data
         public void Add(Supplier supplier)
         {
             Execute(
-                "INSERT INTO suppliers (Name, ContactPerson, Phone, Email, Address) " +
-                "VALUES (@name, @contact, @phone, @email, @address)",
+                "INSERT INTO suppliers (Name, ContactPerson, Phone, Email, Address, CategoryId) " +
+                "VALUES (@name, @contact, @phone, @email, @address, @category)",
                 supplier);
         }
 
@@ -50,7 +57,7 @@ namespace Canteen_PosIventory_system.Data
         {
             Execute(
                 "UPDATE suppliers SET Name=@name, ContactPerson=@contact, Phone=@phone, " +
-                "Email=@email, Address=@address WHERE SupplierId=@id",
+                "Email=@email, Address=@address, CategoryId=@category WHERE SupplierId=@id",
                 supplier);
         }
 
@@ -69,9 +76,9 @@ namespace Canteen_PosIventory_system.Data
             }
             catch (MySqlException ex) when (ex.Number == 1451)
             {
-                // Foreign key: the supplier is used by purchase orders / stock history.
+                // Foreign key: the supplier is used by products, purchase orders or stock history.
                 throw new InvalidOperationException(
-                    "This supplier is used by existing purchase orders or stock records, so it can't be deleted.");
+                    "This supplier is used by existing products, purchase orders or stock records, so it can't be deleted.");
             }
         }
 
@@ -86,6 +93,8 @@ namespace Canteen_PosIventory_system.Data
                 command.Parameters.AddWithValue("@phone", (object)supplier.Phone ?? DBNull.Value);
                 command.Parameters.AddWithValue("@email", (object)supplier.Email ?? DBNull.Value);
                 command.Parameters.AddWithValue("@address", (object)supplier.Address ?? DBNull.Value);
+                command.Parameters.AddWithValue("@category",
+                    supplier.CategoryId > 0 ? (object)supplier.CategoryId : DBNull.Value);
                 connection.Open();
                 command.ExecuteNonQuery();
             }

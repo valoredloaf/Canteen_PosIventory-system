@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Windows.Forms;
 using Canteen_PosIventory_system.Data;
+using Canteen_PosIventory_system.Devices;
 using Canteen_PosIventory_system.Managers;
 using Canteen_PosIventory_system.Models;
 using Canteen_PosIventory_system.UI;
@@ -19,6 +21,15 @@ namespace Canteen_PosIventory_system
         private Label lblTotal;
         private Button _returnButton;
 
+        // Cart buttons (+, -, Void Item) and barcode input, built in code.
+        private Button btnQtyMinus;
+        private Button btnQtyPlus;
+        private Button btnVoidItem;
+        private TextBox tbBarcode;
+        private Label lblBarcode;
+        private Label lblScanStatus;
+        private BarcodeScanner _scanner;
+
         public frmPOS()
         {
             InitializeComponent();
@@ -31,6 +42,8 @@ namespace Canteen_PosIventory_system
             ConfigureReturnButton();
             ConfigureLayout();
             ApplyPosStyle();
+            ConfigureCartTools();
+            ConfigureBarcode();
 
             Load += frmPOS_Load;
             btnSearch.Click += btnSearch_Click;
@@ -212,8 +225,8 @@ namespace Canteen_PosIventory_system
             btnSearch.Size = new Size(90, 34);
             UiTheme.StyleHeaderButton(btnSearch);
 
-            btnVoidRefund.Text = "Void / Refund";
-            btnVoidRefund.Size = new Size(140, 34);
+            btnVoidRefund.Text = "Refund";
+            btnVoidRefund.Size = new Size(110, 34);
             UiTheme.StyleHeaderButton(btnVoidRefund);
             panel1.Controls.Add(btnVoidRefund);
             panel5.Visible = false;
@@ -233,8 +246,8 @@ namespace Canteen_PosIventory_system
             btnCheckout.Text = "CHECKOUT";
             UiTheme.StyleButton(btnCheckout);
 
-            btnClear.Text = "Clear Cart";
-            UiTheme.StyleOutlineButton(btnClear);
+            btnClear.Text = "Void Order";
+            UiTheme.StyleDeleteButton(btnClear);
 
             dataGridView1.BackgroundColor = Color.White;
             dataGridView1.BorderStyle = BorderStyle.None;
@@ -285,6 +298,161 @@ namespace Canteen_PosIventory_system
             btnVoidRefund.Location = new Point(
                 panel1.ClientSize.Width - btnVoidRefund.Width - 20,
                 (panel1.Height - btnVoidRefund.Height) / 2);
+
+            if (tbBarcode != null)
+            {
+                lblBarcode.Location = new Point(
+                    btnSearch.Right + 28,
+                    (panel1.Height - lblBarcode.Height) / 2);
+
+                tbBarcode.Location = new Point(
+                    lblBarcode.Right + 8,
+                    (panel1.Height - tbBarcode.Height) / 2);
+
+                int statusLeft = tbBarcode.Right + 12;
+                int statusRight = btnVoidRefund.Left - 12;
+
+                lblScanStatus.Location = new Point(
+                    statusLeft,
+                    (panel1.Height - lblScanStatus.Height) / 2);
+                lblScanStatus.Width = Math.Max(0, statusRight - statusLeft);
+            }
+        }
+
+        // ---------- + / - / Void Item buttons above the total ----------
+        private void ConfigureCartTools()
+        {
+            TableLayoutPanel tools = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 54,
+                ColumnCount = 3,
+                RowCount = 1,
+                Padding = new Padding(0, 0, 0, 6),
+                BackColor = Color.White
+            };
+            tools.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22F));
+            tools.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22F));
+            tools.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 56F));
+            tools.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            btnQtyMinus = new Button { Text = "\u2212", Dock = DockStyle.Fill, Margin = new Padding(0, 0, 6, 0) };
+            btnQtyPlus = new Button { Text = "+", Dock = DockStyle.Fill, Margin = new Padding(0, 0, 6, 0) };
+            btnVoidItem = new Button { Text = "Void Item", Dock = DockStyle.Fill, Margin = new Padding(0) };
+
+            UiTheme.StyleModifyButton(btnQtyMinus);
+            UiTheme.StyleModifyButton(btnQtyPlus);
+            UiTheme.StyleDeleteButton(btnVoidItem);
+
+            btnQtyMinus.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            btnQtyPlus.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+
+            btnQtyMinus.Click += delegate { ChangeSelectedQuantity(-1); FocusScanner(); };
+            btnQtyPlus.Click += delegate { ChangeSelectedQuantity(1); FocusScanner(); };
+            btnVoidItem.Click += delegate { VoidSelectedLine(); FocusScanner(); };
+
+            // The designer never connected this button to anything, so hook it up here.
+            btnClear.Click += btnClear_Click;
+
+            tools.Controls.Add(btnQtyMinus, 0, 0);
+            tools.Controls.Add(btnQtyPlus, 1, 0);
+            tools.Controls.Add(btnVoidItem, 2, 0);
+
+            panel4.Height += 54;
+            panel4.Controls.Add(tools);
+        }
+
+        // ---------- Barcode input ----------
+        private void ConfigureBarcode()
+        {
+            lblBarcode = new Label
+            {
+                Text = "Scan barcode",
+                AutoSize = true,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 11F, FontStyle.Bold)
+            };
+
+            tbBarcode = new TextBox
+            {
+                Width = 220,
+                Font = new Font("Segoe UI", 11F),
+                BorderStyle = BorderStyle.FixedSingle,
+                BackColor = Color.White,
+                ForeColor = Color.Black
+            };
+
+            lblScanStatus = new Label
+            {
+                AutoSize = false,
+                Height = 24,
+                AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleLeft,
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                Text = "Ready: scan or type a code, then Enter (F3)"
+            };
+
+            panel1.Controls.Add(lblBarcode);
+            panel1.Controls.Add(tbBarcode);
+            panel1.Controls.Add(lblScanStatus);
+
+            _scanner = new BarcodeScanner(this, tbBarcode);
+            _scanner.Scanned += HandleScan;
+
+            Shown += delegate { FocusScanner(); };
+
+            LayoutHeader();
+        }
+
+        private void FocusScanner()
+        {
+            if (_scanner != null) _scanner.Focus();
+        }
+
+        private void HandleScan(string code)
+        {
+            try
+            {
+                Product product = _productManager.FindByScan(code);
+
+                if (product == null)
+                {
+                    ScanFeedback("\u2716 No product found for \"" + code + "\"", false);
+                    return;
+                }
+
+                if (product.StockQuantity <= 0)
+                {
+                    ScanFeedback("\u2716 " + product.Name + " is out of stock", false);
+                    return;
+                }
+
+                if (AddProductToCart(product))
+                {
+                    ScanFeedback("\u2714 Added " + product.Name, true);
+                }
+                else
+                {
+                    FocusScanner();
+                }
+            }
+            catch (Exception ex)
+            {
+                ScanFeedback("\u2716 Scan failed: " + ex.Message, false);
+            }
+        }
+
+        private void ScanFeedback(string text, bool success)
+        {
+            lblScanStatus.Text = text;
+            lblScanStatus.ForeColor = success
+                ? Color.FromArgb(200, 255, 200)
+                : Color.FromArgb(255, 214, 102);
+
+            if (!success) SystemSounds.Beep.Play();
+
+            FocusScanner();
         }
 
         private void panel1_Resize(object sender, EventArgs e)
@@ -498,7 +666,7 @@ namespace Canteen_PosIventory_system
             AddProductToCart(product);
         }
 
-        private void AddProductToCart(Product product)
+        private bool AddProductToCart(Product product)
         {
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {
@@ -516,12 +684,12 @@ namespace Canteen_PosIventory_system
                 if (quantity > product.StockQuantity)
                 {
                     ShowNotEnoughStock(product);
-                    return;
+                    return false;
                 }
 
                 SetRowQuantity(row, quantity);
                 UpdateTotal();
-                return;
+                return true;
             }
 
             int rowIndex = dataGridView1.Rows.Add(
@@ -535,6 +703,7 @@ namespace Canteen_PosIventory_system
                 dataGridView1.Rows[rowIndex].Cells[0];
 
             UpdateTotal();
+            return true;
         }
 
         private void SetRowQuantity(
@@ -577,15 +746,62 @@ namespace Canteen_PosIventory_system
             UpdateTotal();
         }
 
-        private void RemoveSelectedLine()
+        // Void Item: take one line out of the order that is being built (nothing is charged yet).
+        private void VoidSelectedLine()
         {
-            if (dataGridView1.CurrentRow == null)
+            DataGridViewRow row = dataGridView1.CurrentRow;
+
+            if (row == null)
+            {
+                MessageBox.Show(
+                    "Select an item in the cart first.",
+                    "Void Item",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show(
+                    "Void " + row.Cells["Product"].Value + " x" + row.Cells["Quantity"].Value +
+                    " from this order?",
+                    "Void Item",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
             {
                 return;
             }
 
-            dataGridView1.Rows.Remove(dataGridView1.CurrentRow);
+            dataGridView1.Rows.Remove(row);
             UpdateTotal();
+        }
+
+        // Void Order: cancel the whole order that is being built, without leaving the POS.
+        private void VoidOrder()
+        {
+            if (dataGridView1.Rows.Count == 0)
+            {
+                MessageBox.Show(
+                    "There is no order to void.",
+                    "Void Order",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show(
+                    "Void the whole order (" + dataGridView1.Rows.Count + " item(s), " +
+                    lblTotal.Text.Replace("TOTAL", "total").Replace("  ", " ") + ")?\n" +
+                    "Nothing has been charged yet, so the cart will just be emptied.",
+                    "Void Order",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            dataGridView1.Rows.Clear();
+            UpdateTotal();
+            ScanFeedback("Order voided. Ready for the next customer.", true);
         }
 
         private void ShowNotEnoughStock(Product product)
@@ -678,22 +894,32 @@ namespace Canteen_PosIventory_system
 
                     // Stock changed, so reload the product list.
                     LoadProducts(tbSearch.Text.Trim());
+                    FocusScanner();
                 }
             }
         }
 
+        // "Refund" button: refunds an already paid receipt (needs an admin approval).
         private void btnVoidRefund_Click(object sender, EventArgs e)
         {
-            frmRefundVoidTransaction refundVoid =
-                new frmRefundVoidTransaction();
+            using (frmRefundVoidTransaction refund =
+                new frmRefundVoidTransaction())
+            {
+                if (refund.ShowDialog(this) == DialogResult.OK)
+                {
+                    // Refunded items went back into stock.
+                    LoadProducts(tbSearch.Text.Trim());
+                }
+            }
 
-            refundVoid.Show();
+            FocusScanner();
         }
 
+        // "Void Order" button (was Clear Cart).
         private void btnClear_Click(object sender, EventArgs e)
         {
-            dataGridView1.Rows.Clear();
-            UpdateTotal();
+            VoidOrder();
+            FocusScanner();
         }
 
         private void frmPOS_KeyDown(object sender, KeyEventArgs e)
@@ -705,14 +931,21 @@ namespace Canteen_PosIventory_system
                 return;
             }
 
-            if (tbSearch.Focused)
+            if (e.KeyCode == Keys.F3)
+            {
+                FocusScanner();
+                e.Handled = true;
+                return;
+            }
+
+            if (tbSearch.Focused || tbBarcode.Focused)
             {
                 return;
             }
 
             if (e.KeyCode == Keys.Delete)
             {
-                RemoveSelectedLine();
+                VoidSelectedLine();
                 e.Handled = true;
             }
             else if (e.KeyCode == Keys.Add || e.KeyCode == Keys.Oemplus)

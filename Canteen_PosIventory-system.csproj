@@ -95,9 +95,11 @@
   <ItemGroup>
     <Compile Include="Data\ProductRepository.cs" />
     <Compile Include="Data\PurchaseOrderRepository.cs" />
+    <Compile Include="Data\SchemaUpdater.cs" />
     <Compile Include="Data\StockRepository.cs" />
     <Compile Include="Data\SupplierRepository.cs" />
     <Compile Include="Data\TransactionRepository.cs" />
+    <Compile Include="Devices\BarcodeScanner.cs" />
     <Compile Include="frmAddCategory.cs">
       <SubType>Form</SubType>
     </Compile>

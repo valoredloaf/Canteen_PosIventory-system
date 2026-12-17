@@ -84,8 +84,10 @@ namespace Canteen_PosIventory_system
             HideColumn("CostPrice");
             HideColumn("ImagePath");
             HideColumn("IsLowStock");
+            HideColumn("SupplierId");
 
-            SetHeader("ProductCode", "Code");
+            SetHeader("ProductCode", "Product ID");
+            SetHeader("SupplierName", "Supplier");
             SetHeader("CategoryName", "Category");
             SetHeader("UnitPrice", "Price");
             SetHeader("StockQuantity", "Stock");

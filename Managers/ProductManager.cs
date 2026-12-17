@@ -19,6 +19,18 @@ namespace Canteen_PosIventory_system.Managers
             return _products.GetByCode(code);
         }
 
+        /// <summary>Finds a product from a barcode scan (barcode or product ID).</summary>
+        public Product FindByScan(string code)
+        {
+            return _products.GetByScan(code);
+        }
+
+        /// <summary>The product ID the next new product of this category will get, e.g. BEV-009.</summary>
+        public string PreviewCode(int categoryId)
+        {
+            return _products.NextProductCode(categoryId);
+        }
+
         public List<Product> Search(string text)
         {
             return _products.Search(text);
@@ -46,10 +58,20 @@ namespace Canteen_PosIventory_system.Managers
                 throw new UnauthorizedAccessException("Only an admin can edit products.");
             }
 
-            if (string.IsNullOrWhiteSpace(product.ProductCode) ||
-                string.IsNullOrWhiteSpace(product.Name))
+            if (string.IsNullOrWhiteSpace(product.Name))
             {
-                throw new ArgumentException("Product code and name are required.");
+                throw new ArgumentException("Product name is required.");
+            }
+
+            if (product.CategoryId <= 0)
+            {
+                throw new ArgumentException("Select a category.");
+            }
+
+            // Product IDs are generated from the category (BEV-009). A blank code means "generate one".
+            if (string.IsNullOrWhiteSpace(product.ProductCode))
+            {
+                product.ProductCode = _products.NextProductCode(product.CategoryId);
             }
 
             if (product.UnitPrice < 0 || product.CostPrice < 0)

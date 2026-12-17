@@ -33,6 +33,11 @@ namespace Canteen_PosIventory_system
         private Button _btnLowStock;
         private Button _btnReceive;
 
+        // Products can only be ordered from the supplier they belong to ("Other" = outside sources).
+        private List<Product> _allProducts = new List<Product>();
+        private bool _loadingSuppliers;
+        private int _lastSupplierIndex = -1;
+
         public ucPurchaseSupply()
         {
             InitializeComponent();
@@ -52,6 +57,7 @@ namespace Canteen_PosIventory_system
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
             cbProduct.SelectedIndexChanged += cbProduct_SelectedIndexChanged;
+            cbSupplier.SelectedIndexChanged += cbSupplier_SelectedIndexChanged;
             btnAddPurchase.Click += btnAddPurchase_Click;
             btnClearPurchase.Click += delegate { ClearLines(); };
             btnCancelPurchase.Click += delegate { ClearLines(); tbQuantity.Clear(); };
@@ -76,17 +82,64 @@ namespace Canteen_PosIventory_system
 
             try
             {
+                _loadingSuppliers = true;
                 cbSupplier.DisplayMember = "Name";
-                cbSupplier.DataSource = _suppliers.GetAll();
+                cbSupplier.DataSource = _suppliers.GetAllOtherLast();
+                _loadingSuppliers = false;
 
+                _allProducts = _products.GetAll();
                 cbProduct.DisplayMember = "Name";
-                cbProduct.DataSource = _products.GetAll();
+
+                _lastSupplierIndex = cbSupplier.SelectedIndex;
+                FillProducts();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Could not load suppliers/products. Make sure MySQL is running.\n\n" + ex.Message,
                     "Purchase Supply", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private static bool BelongsTo(Product product, Supplier supplier)
+        {
+            return product.SupplierId == supplier.SupplierId ||
+                   (product.SupplierId == 0 && SupplierManager.IsOther(supplier));
+        }
+
+        // Only the chosen supplier's products can be ordered.
+        private void FillProducts()
+        {
+            Supplier supplier = cbSupplier.SelectedItem as Supplier;
+
+            List<Product> list = supplier == null
+                ? new List<Product>()
+                : _allProducts.Where(p => BelongsTo(p, supplier)).ToList();
+
+            cbProduct.DataSource = null;
+            cbProduct.DisplayMember = "Name";
+            cbProduct.DataSource = list;
+
+            if (list.Count == 0) tbCost.Clear();
+        }
+
+        private void cbSupplier_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_loadingSuppliers) return;
+
+            if (_lines.Count > 0 &&
+                MessageBox.Show(
+                    "Changing the supplier clears the order you are building. Continue?",
+                    "Purchase Supply", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                _loadingSuppliers = true;
+                cbSupplier.SelectedIndex = _lastSupplierIndex;
+                _loadingSuppliers = false;
+                return;
+            }
+
+            _lastSupplierIndex = cbSupplier.SelectedIndex;
+            ClearLines();
+            FillProducts();
         }
 
         private void cbProduct_SelectedIndexChanged(object sender, EventArgs e)
@@ -103,8 +156,10 @@ namespace Canteen_PosIventory_system
 
             if (product == null)
             {
-                MessageBox.Show("Choose a product.", "Purchase Supply",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Choose a product.\n\nEach supplier only lists the products assigned to it. " +
+                    "To change a product's supplier, use Inventory > Edit.",
+                    "Purchase Supply", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -158,15 +213,20 @@ namespace Canteen_PosIventory_system
             {
                 PurchaseOrder draft = _inventory.DraftPurchaseOrder(supplier.SupplierId, Session.CurrentUser);
 
-                if (draft.Items.Count == 0)
+                // Only this supplier's products.
+                HashSet<int> allowed = new HashSet<int>(
+                    _allProducts.Where(p => BelongsTo(p, supplier)).Select(p => p.ProductId));
+                List<PurchaseOrderItem> items = draft.Items.Where(i => allowed.Contains(i.ProductId)).ToList();
+
+                if (items.Count == 0)
                 {
-                    MessageBox.Show("No product is low on stock.", "Purchase Supply",
+                    MessageBox.Show("No product from this supplier is low on stock.", "Purchase Supply",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
 
                 _lines.Clear();
-                _lines.AddRange(draft.Items);
+                _lines.AddRange(items);
                 RefreshGrid();
             }
             catch (Exception ex)

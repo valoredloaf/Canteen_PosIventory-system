@@ -81,15 +81,21 @@ namespace Canteen_PosIventory_system
 
             try
             {
+                // Stock only comes in from the product's own supplier ("Other" = outside source).
+                int? supplierId = product.SupplierId > 0
+                    ? product.SupplierId
+                    : (int?)null;
+
                 _inventory.StockIn(
                     product,
                     quantity,
-                    null,
+                    supplierId,
                     Session.CurrentUser);
 
                 MessageBox.Show(
                     quantity + " x " + product.Name +
-                    " added to stock.\nNew stock: " +
+                    " added to stock.\nSupplier: " + product.SupplierName +
+                    "\nNew stock: " +
                     (product.StockQuantity + quantity),
                     "Stock In",
                     MessageBoxButtons.OK,
